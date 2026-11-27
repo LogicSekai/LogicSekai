@@ -163,3 +163,18 @@ export const omorideCloudRetention = sqliteTable('omoride_cloud_retention', {
     userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
     lapsedMs: integer('lapsed_ms').notNull(),
 })
+
+/** Langganan lewat Google Play Billing; satu baris per purchaseToken (lihat migrasi 0027). */
+export const omoridePlayPurchases = sqliteTable('omoride_play_purchases', {
+    purchaseToken: text('purchase_token').primaryKey(),
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    productId: text('product_id').notNull(),
+    linkedToken: text('linked_token'),
+    state: text('state').notNull(),
+    expiresMs: integer('expires_ms'),
+    acknowledged: integer('acknowledged', { mode: 'boolean' }).notNull().default(false),
+    createdMs: integer('created_ms').notNull(),
+    updatedMs: integer('updated_ms').notNull(),
+}, (t) => [
+    index('idx_omoride_play_purchases_user').on(t.userId),
+])

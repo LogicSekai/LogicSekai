@@ -71,6 +71,7 @@ export {
     omorideTrips,
     omorideTripMoments,
     omorideCloudRetention,
+    omoridePlayPurchases,
 } from './omoride';
 export { emailVerificationCodes } from './email-verification';
 

@@ -61,7 +61,8 @@ export const GRACE_MS = 3 * 24 * 60 * 60_000
 export function effectivePlan(row: EntitlementRow | null | undefined, nowMs: number): OmoPlan {
     if (!row) return 'free'
     if (!OMO_PLANS.includes(row.plan as OmoPlan) || row.plan === 'free') return 'free'
-    if (row.status === 'revoked') return 'free'
+    // Dicabut (refund), account hold / dijeda, atau kedaluwarsa (Google Play) = gratis.
+    if (row.status === 'revoked' || row.status === 'hold' || row.status === 'expired') return 'free'
     if (row.expiresMs == null) return row.plan as OmoPlan
     const limit = row.status === 'grace' ? row.expiresMs + GRACE_MS : row.expiresMs
     return nowMs < limit ? (row.plan as OmoPlan) : 'free'
