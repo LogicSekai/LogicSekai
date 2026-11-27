@@ -32,18 +32,20 @@ export interface OmoLimits {
     convoyVoice: boolean
     /** Pemberhentian per rencana touring multi-titik (1 = hanya satu tujuan). */
     tourStops: number
+    /** Statistik baterai & biaya lengkap (gratis: ringkasan bulan ini). */
+    energyStats: boolean
 }
 
 export const PLAN_LIMITS: Record<OmoPlan, OmoLimits> = {
-    free: { convoyMembers: 5, convoysLed: 1, momentsPerTrip: 5, slideshowPhotos: 10, videoMaxHeight: 1280, videoPro: false, reportsFull: false, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1 },
-    plus: { convoyMembers: 30, convoysLed: 3, momentsPerTrip: 20, slideshowPhotos: 30, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 10 },
-    klub: { convoyMembers: 50, convoysLed: 10, momentsPerTrip: 20, slideshowPhotos: 60, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 20 },
+    free: { convoyMembers: 5, convoysLed: 1, momentsPerTrip: 5, slideshowPhotos: 10, videoMaxHeight: 1280, videoPro: false, reportsFull: false, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1, energyStats: false },
+    plus: { convoyMembers: 30, convoysLed: 3, momentsPerTrip: 20, slideshowPhotos: 30, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 10, energyStats: true },
+    klub: { convoyMembers: 50, convoysLed: 10, momentsPerTrip: 20, slideshowPhotos: 60, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 20, energyStats: true },
 }
 
 /** Batas sebelum langganan diberlakukan = perilaku lama (tidak ada yang berkurang). */
 export const LEGACY_LIMITS: OmoLimits = {
     convoyMembers: 30, convoysLed: 3, momentsPerTrip: 20, slideshowPhotos: 30, videoMaxHeight: 1280,
-    videoPro: false, reportsFull: true, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1,
+    videoPro: false, reportsFull: true, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1, energyStats: false,
 }
 
 export interface EntitlementRow {
@@ -84,6 +86,7 @@ export function limitsFor(plan: OmoPlan, enforced: boolean): OmoLimits {
         cloudSync: p.cloudSync || l.cloudSync,
         convoyVoice: p.convoyVoice || l.convoyVoice,
         tourStops: Math.max(p.tourStops, l.tourStops),
+        energyStats: p.energyStats || l.energyStats,
     }
 }
 
