@@ -124,8 +124,8 @@ export function mergePlayEntitlement(
 export function playConfig(event: H3Event) {
     const env = (event.context.cloudflare?.env ?? {}) as Record<string, string>
     return {
-        serviceAccount: (env.GOOGLE_PLAY_SERVICE_ACCOUNT || process.env.GOOGLE_PLAY_SERVICE_ACCOUNT || '') as string,
-        rtdnToken: (env.OMORIDE_RTDN_TOKEN || process.env.OMORIDE_RTDN_TOKEN || '') as string,
+        serviceAccount: (env.GOOGLE_PLAY_SERVICE_ACCOUNT || process.env.GOOGLE_PLAY_SERVICE_ACCOUNT || '').trim(),
+        rtdnToken: (env.OMORIDE_RTDN_TOKEN || process.env.OMORIDE_RTDN_TOKEN || '').trim(),
     }
 }
 
