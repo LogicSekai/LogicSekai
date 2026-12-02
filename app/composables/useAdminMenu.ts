@@ -23,6 +23,11 @@ import {
     BookOpen,
     BookMarked,
     Plug,
+    Bike,
+    Crown,
+    CreditCard,
+    Route,
+    Cloud,
 } from 'lucide-vue-next'
 
 export const adminMenuItems: readonly MenuItem[] = Object.freeze([
@@ -157,6 +162,55 @@ export const adminMenuItems: readonly MenuItem[] = Object.freeze([
         url: '/admin/transactions',
         permission: Object.freeze(['analytics.view']),
         roles: Object.freeze(['superadmin', 'admin'])
+    },
+    {
+        id: 'omoride',
+        name: 'OmoRide',
+        icon: Bike,
+        permission: Object.freeze(['omoride.view']),
+        roles: Object.freeze(['superadmin']),
+        child: Object.freeze([
+            {
+                id: 'omoride-overview',
+                name: 'Ringkasan & Setelan',
+                icon: LayoutDashboard,
+                url: '/admin/omoride',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+            {
+                id: 'omoride-subscriptions',
+                name: 'Langganan',
+                icon: Crown,
+                url: '/admin/omoride/langganan',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+            {
+                id: 'omoride-payments',
+                name: 'Pembelian',
+                icon: CreditCard,
+                url: '/admin/omoride/pembelian',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+            {
+                id: 'omoride-convoys',
+                name: 'Konvoi & Laporan Jalan',
+                icon: Route,
+                url: '/admin/omoride/konvoi',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+            {
+                id: 'omoride-cloud',
+                name: 'Cadangan Cloud',
+                icon: Cloud,
+                url: '/admin/omoride/cloud',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+        ])
     },
     {
         id: 'donations',
