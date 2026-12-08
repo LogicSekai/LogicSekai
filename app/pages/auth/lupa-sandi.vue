@@ -1,13 +1,13 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-ink flex">
+    <div class="min-h-screen bg-white dark:bg-[#030308] flex">
 
         <!-- Left: Branding panel (desktop) -->
-        <div class="hidden lg:flex flex-col justify-between w-[45%] bg-ink p-12 border-r border-white/6">
+        <div class="hidden lg:flex flex-col justify-between w-[45%] bg-[#030308] p-12 border-r border-white/6">
             <NuxtLink to="/">
                 <img src="/img/logic_sekai.svg" alt="Logic Sekai" class="h-7 filter brightness-0 invert" />
             </NuxtLink>
             <div>
-                <p class="text-xs text-brand-400 mb-6">Logic sekai</p>
+                <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-400 mb-6">// LOGIC SEKAI</p>
                 <h2 class="text-4xl xl:text-5xl font-black uppercase tracking-tight text-white leading-tight mb-6">
                     Kembali<br/>ke Akunmu<br/>dengan Aman.
                 </h2>
@@ -15,7 +15,7 @@
                     Kami kirim tautan sekali pakai ke email kamu untuk membuat sandi baru.
                 </p>
             </div>
-            <p class="text-xs text-white/20">&copy; {{ new Date().getFullYear() }} LOGIC SEKAI</p>
+            <p class="font-mono text-xs text-white/20 tracking-widest">&copy; {{ new Date().getFullYear() }} LOGIC SEKAI</p>
         </div>
 
         <!-- Right: Form panel -->
@@ -29,7 +29,7 @@
             </div>
 
             <div class="max-w-sm w-full mx-auto lg:mx-0">
-                <p class="text-xs text-brand-600 mb-3">Lupa sandi</p>
+                <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 mb-3">// LUPA SANDI</p>
                 <h1 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark:text-white mb-3">
                     Atur Ulang Sandi
                 </h1>
@@ -45,7 +45,7 @@
                         Tautan berlaku 45 menit dan hanya bisa dipakai sekali. Belum menerima email dalam beberapa menit?
                         <button
                             type="button"
-                            class="text-brand-600 dark:text-brand-400 font-bold hover:underline"
+                            class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
                             @click="sent = ''"
                         >Kirim ulang</button>
                     </p>
@@ -54,14 +54,14 @@
                 <form v-else @submit="onSubmit" class="space-y-5">
                     <FormField v-slot="{ componentField }" name="email">
                         <FormItem>
-                            <FormLabel class="text-xs text-gray-500 dark:text-gray-400">Email</FormLabel>
+                            <FormLabel class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-gray-400">Email</FormLabel>
                             <FormControl>
                                 <Input
                                     type="email"
                                     autocomplete="email"
                                     placeholder="nama@email.com"
                                     v-bind="componentField"
-                                    class="rounded-none border-gray-200 dark:border-white/10 bg-transparent text-gray-900 dark:text-white placeholder:text-gray-300 dark:placeholder:text-white/20 focus-visible:ring-0 focus-visible:border-brand-500 dark:focus-visible:border-brand-400 transition-colors"
+                                    class="rounded-none border-gray-200 dark:border-white/10 bg-transparent text-gray-900 dark:text-white placeholder:text-gray-300 dark:placeholder:text-white/20 focus-visible:ring-0 focus-visible:border-indigo-500 dark:focus-visible:border-indigo-400 transition-colors"
                                 />
                             </FormControl>
                             <FormMessage class="text-left font-mono text-xs" />
@@ -75,7 +75,7 @@
                     <button
                         type="submit"
                         :disabled="isSubmitting"
-                        class="w-full py-3 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                        class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-2"
                     >
                         <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
                         {{ isSubmitting ? 'Mengirim...' : 'Kirim Tautan Reset' }}
@@ -84,13 +84,13 @@
 
                 <div class="mt-6 flex items-center gap-4">
                     <div class="flex-1 h-px bg-gray-100 dark:bg-white/6"></div>
-                    <span class="text-xs text-gray-300 dark:text-white/20">atau</span>
+                    <span class="font-mono text-[10px] text-gray-300 dark:text-white/20 uppercase tracking-widest">atau</span>
                     <div class="flex-1 h-px bg-gray-100 dark:bg-white/6"></div>
                 </div>
 
                 <p class="mt-6 text-xs text-gray-400 dark:text-gray-500 text-center">
                     Sudah ingat sandinya?
-                    <NuxtLink to="/auth/login" class="text-brand-600 dark:text-brand-400 font-bold hover:underline">
+                    <NuxtLink to="/auth/login" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
                         Kembali masuk
                     </NuxtLink>
                 </p>
