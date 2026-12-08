@@ -34,6 +34,8 @@ const SENSITIVE_PATHS = [
   '/api/auth/register',
   '/api/auth/password',
   '/api/auth/verify-email',
+  '/api/auth/forgot-password', // cegah spam email reset sandi
+  '/api/auth/reset-password', // termasuk /check
   '/api/setup/superadmin',
   '/api/contact',
   '/api/omoride/auth/login',

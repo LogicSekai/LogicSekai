@@ -86,7 +86,7 @@
                 </div>
 
                 <div class="mt-6 space-y-3 text-center">
-                    <NuxtLink to="#" class="block font-mono text-xs text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors tracking-widest uppercase">
+                    <NuxtLink to="/auth/lupa-sandi" class="block font-mono text-xs text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors tracking-widest uppercase">
                         Lupa password?
                     </NuxtLink>
                     <p class="text-xs text-gray-400 dark:text-gray-500">

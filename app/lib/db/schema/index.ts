@@ -74,6 +74,7 @@ export {
     omoridePlayPurchases,
 } from './omoride';
 export { emailVerificationCodes } from './email-verification';
+export { passwordResetTokens } from './password-reset';
 
 // Define cross-table relations here to avoid circular imports
 import { relations } from 'drizzle-orm';
