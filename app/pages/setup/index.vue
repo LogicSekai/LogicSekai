@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308] flex flex-col">
+  <div class="min-h-screen bg-white dark:bg-ink flex flex-col">
 
     <!-- Top bar -->
     <div class="border-b border-gray-100 dark:border-white/6">

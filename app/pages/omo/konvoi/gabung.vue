@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 sm:px-6 py-16 max-w-md text-center">
     <h1 class="font-black text-2xl uppercase tracking-tight text-gray-900 dark:text-white">Gabung Konvoi</h1>
-    <p class="font-mono text-2xl tracking-[0.4em] text-[#EC6436] mt-4">{{ code || '——————' }}</p>
+    <p class="font-mono text-2xl tracking-[0.4em] text-brand-500 mt-4">{{ code || '——————' }}</p>
 
     <p v-if="state === 'joining'" class="text-sm text-gray-500 mt-6">Menggabungkan…</p>
     <p v-else-if="state === 'error'" class="text-sm text-red-500 mt-6">{{ error }}</p>
@@ -10,14 +10,14 @@
       <a
         v-if="code"
         :href="appLink"
-        class="flex items-center justify-center w-full px-4 py-3 bg-[#FF7A4F] hover:bg-[#EC6436] text-white font-bold text-xs uppercase tracking-wider transition-colors"
+        class="flex items-center justify-center w-full px-4 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider transition-colors"
       >
         Buka di aplikasi OmoRide
       </a>
       <button
         v-if="code.length === 6 && state === 'idle'"
         type="button"
-        class="flex items-center justify-center w-full px-4 py-3 border border-[#FF7A4F] text-[#EC6436] font-bold text-xs uppercase tracking-wider"
+        class="flex items-center justify-center w-full px-4 py-3 border border-brand-400 text-brand-500 font-bold text-xs uppercase tracking-wider"
         @click="joinWeb"
       >
         Gabung lewat web

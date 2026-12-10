@@ -29,14 +29,14 @@ const timeline = [
 </script>
 
 <template>
-  <section class="bg-white dark:bg-[#030308] border-t border-gray-100 dark:border-white/[0.06]">
+  <section class="bg-white dark:bg-ink border-t border-gray-100 dark:border-white/[0.06]">
     <div class="container mx-auto px-6 lg:px-10">
 
       <!-- Section header -->
       <div class="py-16 lg:py-20 border-b border-gray-100 dark:border-white/[0.06]">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400">// DI BALIK LOGIC SEKAI</span>
-        <h2 class="mt-5 font-black uppercase tracking-tight leading-[0.9] text-gray-900 dark:text-white"
-          style="font-size: clamp(2.5rem, 6vw, 5rem)">
+        <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Di balik Logic Sekai</span>
+        <h2 class="mt-5 font-black uppercase tracking-tight leading-[0.9] min-w-0 [overflow-wrap:break-word] text-gray-900 dark:text-white"
+          style="font-size: clamp(2rem, 6vw, 5rem)">
           TEMUI {{ founder.name.toUpperCase() }}.
         </h2>
       </div>
@@ -48,8 +48,8 @@ const timeline = [
         <div class="lg:col-span-2 lg:border-r border-gray-100 dark:border-white/[0.06] lg:pr-12 pb-10 lg:pb-0">
 
           <!-- Avatar -->
-          <div class="w-24 h-24 border border-gray-200 dark:border-white/10 bg-gradient-to-br from-indigo-100 to-violet-100 dark:from-indigo-500/20 dark:to-violet-500/20 flex items-center justify-center mb-6">
-            <!-- <svg class="w-12 h-12 text-indigo-300 dark:text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-24 h-24 border border-gray-200 dark:border-white/10 bg-indigo-100 dark:bg-indigo-500/20 flex items-center justify-center mb-6">
+            <!-- <svg aria-hidden="true" class="w-12 h-12 text-indigo-300 dark:text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg> -->
             <img src="/img/portfolio/profile.jpg" alt="Kwaii Avatar" class="w-full h-full object-cover object-center">
@@ -57,7 +57,7 @@ const timeline = [
 
           <!-- Name & Role -->
           <h3 class="font-black text-2xl uppercase tracking-tight text-gray-900 dark:text-white">{{ founder.name }}</h3>
-          <p class="font-mono text-xs tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1">{{ founder.title }}</p>
+          <p class="text-xs text-indigo-600 dark:text-indigo-400 mt-1">{{ founder.title }}</p>
 
           <!-- Stats row -->
           <div class="mt-8 grid grid-cols-3 border border-gray-100 dark:border-white/[0.06]">
@@ -68,7 +68,7 @@ const timeline = [
               :class="{ 'border-l border-gray-100 dark:border-white/[0.06]': i > 0 }"
             >
               <div class="text-lg font-black text-gray-900 dark:text-white">{{ a.value }}</div>
-              <div class="text-xs text-gray-400 mt-0.5 tracking-wider uppercase">{{ a.label }}</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ a.label }}</div>
             </div>
           </div>
 
@@ -88,12 +88,12 @@ const timeline = [
 
           <!-- Skills -->
           <div class="mt-8">
-            <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-3">// STACK</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Stack</p>
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="(skill, i) in founder.skills"
                 :key="i"
-                class="px-3 py-1 text-xs font-semibold tracking-wider text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/[0.08] hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-colors"
+                class="px-3 py-1 text-xs font-semibold tracking-wider text-gray-600 dark:text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-white/[0.08] hover:border-indigo-300 dark:hover:border-indigo-500/30 transition-colors"
               >
                 {{ skill }}
               </span>
@@ -106,7 +106,7 @@ const timeline = [
 
           <!-- Bio -->
           <div>
-            <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-4">// STORY</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Story</p>
             <div class="space-y-4">
               <p class="text-gray-600 dark:text-gray-300 leading-relaxed">{{ founder.bio }}</p>
               <p class="text-gray-500 dark:text-gray-500 leading-relaxed">{{ founder.personalBio }}</p>
@@ -120,7 +120,7 @@ const timeline = [
 
           <!-- Timeline -->
           <div>
-            <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-6">// PERJALANAN</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">Perjalanan</p>
             <div class="space-y-0">
               <div
                 v-for="(item, i) in timeline"
@@ -140,7 +140,7 @@ const timeline = [
                 <!-- Content -->
                 <div class="flex-1 pb-2">
                   <div
-                    class="font-bold text-sm uppercase tracking-wider"
+                    class="font-bold text-sm"
                     :class="item.current ? 'text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-300'"
                   >
                     {{ item.label }}
@@ -155,13 +155,13 @@ const timeline = [
           <!-- Email CTA -->
           <a
             :href="`mailto:${founder.social.email}`"
-            class="group inline-flex items-center gap-3 text-xs font-bold tracking-[0.15em] uppercase text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors"
+            class="group inline-flex items-center gap-3 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             {{ founder.social.email }}
-            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>

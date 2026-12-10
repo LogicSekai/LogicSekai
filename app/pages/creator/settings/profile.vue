@@ -162,7 +162,7 @@ const profileUrl = computed(() => data.value?.user?.username ? `/bio/${data.valu
       </div>
 
       <!-- ─── INFO DASAR ──────────────────────────────── -->
-      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// INFORMASI DASAR</p>
         </div>
@@ -227,7 +227,7 @@ const profileUrl = computed(() => data.value?.user?.username ? `/bio/${data.valu
       </div>
 
       <!-- ─── SOCIAL LINKS ──────────────────────────────── -->
-      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// MEDIA SOSIAL</p>
         </div>
@@ -247,7 +247,7 @@ const profileUrl = computed(() => data.value?.user?.username ? `/bio/${data.valu
       </div>
 
       <!-- ─── KONTAK ──────────────────────────────── -->
-      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// KONTAK LANGSUNG</p>
           <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Cara pengunjung bisa menghubungimu secara langsung</p>
@@ -268,7 +268,7 @@ const profileUrl = computed(() => data.value?.user?.username ? `/bio/${data.valu
       </div>
 
       <!-- ─── DONASI ──────────────────────────────── -->
-      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+      <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// LINK DONASI</p>
           <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Tampilkan tombol donasi di halaman bio kamu</p>

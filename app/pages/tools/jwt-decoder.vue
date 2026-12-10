@@ -167,7 +167,7 @@ const algInfo: Record<string, string> = {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- PAGE HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">
@@ -219,7 +219,7 @@ const algInfo: Record<string, string> = {
         <div class="container mx-auto px-6 lg:px-10 py-8 space-y-6">
 
             <!-- INPUT CARD -->
-            <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+            <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                 <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 dark:border-white/6">
                     <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">// INPUT TOKEN</span>
                     <div class="flex items-center gap-2">

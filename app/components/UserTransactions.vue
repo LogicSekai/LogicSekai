@@ -3,7 +3,7 @@
         <!-- Filter bar -->
         <div class="flex items-center justify-between mb-6">
             <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// RIWAYAT TRANSAKSI</p>
-            <select v-model="selectedStatus" class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors font-mono text-[10px] uppercase tracking-widest">
+            <select v-model="selectedStatus" class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors font-mono text-[10px] uppercase tracking-widest">
                 <option value="">Semua Status</option>
                 <option value="pending">Pending</option>
                 <option value="completed">Selesai</option>
@@ -223,7 +223,7 @@
         <Teleport to="body">
             <div v-if="showReviewModal && reviewingTransaction" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                 <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="closeReviewModal"></div>
-                <div class="relative z-10 w-full max-w-md bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                <div class="relative z-10 w-full max-w-md bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// TULIS ULASAN</p>
                         <button @click="closeReviewModal" class="p-1 text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors">
@@ -269,7 +269,7 @@
                             <textarea v-model="reviewForm.text" rows="4"
                                 placeholder="Bagikan pengalaman Anda..."
                                 maxlength="2000"
-                                class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
+                                class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
                             </textarea>
                         </div>
 
@@ -295,7 +295,7 @@
         <Teleport to="body">
             <div v-if="showEditReviewModal && editingTransaction" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                 <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="closeEditReviewModal"></div>
-                <div class="relative z-10 w-full max-w-md bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                <div class="relative z-10 w-full max-w-md bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// EDIT ULASAN</p>
                         <button @click="closeEditReviewModal" class="p-1 text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors">
@@ -341,7 +341,7 @@
                             <textarea v-model="editReviewForm.text" rows="4"
                                 placeholder="Bagikan pengalaman Anda..."
                                 maxlength="2000"
-                                class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
+                                class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
                             </textarea>
                         </div>
 
@@ -367,7 +367,7 @@
         <Teleport to="body">
             <div v-if="showDetailModal && selectedTransaction" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                 <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="showDetailModal = false"></div>
-                <div class="relative z-10 w-full max-w-md bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                <div class="relative z-10 w-full max-w-md bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                     <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// DETAIL TRANSAKSI</p>
                         <button @click="showDetailModal = false" class="p-1 text-gray-400 hover:text-gray-700 dark:hover:text-white transition-colors">

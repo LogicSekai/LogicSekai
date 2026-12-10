@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12 max-w-5xl">
     <nav class="font-mono text-[10px] uppercase tracking-[0.15em] text-gray-400 flex items-center gap-2 mb-6" aria-label="Breadcrumb">
-      <NuxtLink to="/omo" class="hover:text-[#EC6436] transition-colors">Omo Ecosystem</NuxtLink>
+      <NuxtLink to="/omo" class="hover:text-brand-500 transition-colors">Omo Ecosystem</NuxtLink>
       <ChevronRight class="w-3 h-3" />
       <span class="text-gray-900 dark:text-white">Konvoi OmoRide</span>
     </nav>
@@ -16,11 +16,11 @@
     </header>
 
     <!-- Undangan -->
-    <section v-if="invites.length" class="mb-8 border border-[#FF7A4F]/40 bg-[#FF7A4F]/5">
-      <h2 class="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EC6436] border-b border-[#FF7A4F]/30">
+    <section v-if="invites.length" class="mb-8 border border-brand-400/40 bg-brand-400/5">
+      <h2 class="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-500 border-b border-brand-400/30">
         Undangan konvoi ({{ invites.length }})
       </h2>
-      <ul class="divide-y divide-[#FF7A4F]/20">
+      <ul class="divide-y divide-brand-400/20">
         <li v-for="inv in invites" :key="inv.id" class="px-4 py-3 flex flex-wrap items-center gap-3">
           <div class="flex-1 min-w-[12rem]">
             <p class="font-bold text-gray-900 dark:text-white">{{ inv.convoy.name }}</p>
@@ -80,7 +80,7 @@
             class="flex items-center gap-4 px-4 py-3 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
             :class="{ 'opacity-60 pointer-events-none': c.status !== 'active' || c.left }"
           >
-            <span class="font-mono text-sm tracking-[0.3em] text-[#EC6436] w-24 shrink-0">{{ c.code }}</span>
+            <span class="font-mono text-sm tracking-[0.3em] text-brand-500 w-24 shrink-0">{{ c.code }}</span>
             <span class="flex-1 min-w-0">
               <span class="block font-bold text-gray-900 dark:text-white truncate">{{ c.name }}</span>
               <span class="block text-xs text-gray-500">
@@ -119,8 +119,8 @@ const joinCode = ref('')
 const showAll = ref(false)
 
 const cls = {
-  input: 'w-full px-3 py-2.5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white outline-none focus:border-[#FF7A4F]',
-  primary: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FF7A4F] hover:bg-[#EC6436] disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-colors',
+  input: 'w-full px-3 py-2.5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white outline-none focus:border-brand-400',
+  primary: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-colors',
   ghost: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-gray-900 dark:hover:border-white font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50',
 }
 

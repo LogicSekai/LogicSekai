@@ -20,15 +20,15 @@
 
             <!-- Stats -->
             <div class="grid grid-cols-3 gap-px border border-gray-100 dark:border-white/6 bg-gray-100 dark:bg-white/6 mb-6">
-                <div class="bg-white dark:bg-[#030308] px-6 py-4">
+                <div class="bg-white dark:bg-ink px-6 py-4">
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1">Total</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.total }}</p>
                 </div>
-                <div class="bg-white dark:bg-[#030308] px-6 py-4">
+                <div class="bg-white dark:bg-ink px-6 py-4">
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-500 mb-1">Active</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.active }}</p>
                 </div>
-                <div class="bg-white dark:bg-[#030308] px-6 py-4">
+                <div class="bg-white dark:bg-ink px-6 py-4">
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1">Inactive</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.inactive }}</p>
                 </div>
@@ -44,7 +44,7 @@
                         class="w-full pl-9 pr-3 py-2 bg-transparent border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-500 transition-colors text-sm" />
                 </div>
                 <select v-model="statusFilter"
-                    class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors font-mono text-[10px] uppercase tracking-widest">
+                    class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors font-mono text-[10px] uppercase tracking-widest">
                     <option value="all">All Status</option>
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -56,7 +56,7 @@
             </div>
 
             <!-- Categories list -->
-            <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+            <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                 <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6 flex items-center justify-between">
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// YOUR CATEGORIES</p>
                     <p class="font-mono text-[10px] text-gray-400">{{ filteredCategories.length }} result(s)</p>
@@ -145,7 +145,7 @@
             <Teleport to="body">
                 <div v-if="dialogOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="handleFormCancel"></div>
-                    <div class="relative z-10 w-full max-w-md bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                    <div class="relative z-10 w-full max-w-md bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                         <!-- Modal header -->
                         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                             <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">
@@ -204,7 +204,7 @@
             <Teleport to="body">
                 <div v-if="showDeleteConfirm" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="showDeleteConfirm = false"></div>
-                    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                    <div class="relative z-10 w-full max-w-sm bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                             <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-red-500">// DELETE CATEGORY</p>
                         </div>

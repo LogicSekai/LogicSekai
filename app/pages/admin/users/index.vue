@@ -30,7 +30,7 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
       <!-- Active -->
       <div
-        class="bg-white dark:bg-[#030308] p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+        class="bg-white dark:bg-ink p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
         :class="selectedAccountStatus === 'active' ? 'ring-1 ring-inset ring-emerald-500' : ''"
         @click="filterByStatus('active')"
       >
@@ -46,7 +46,7 @@
 
       <!-- Suspended -->
       <div
-        class="bg-white dark:bg-[#030308] p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+        class="bg-white dark:bg-ink p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
         :class="selectedAccountStatus === 'suspended' ? 'ring-1 ring-inset ring-orange-500' : ''"
         @click="filterByStatus('suspended')"
       >
@@ -62,7 +62,7 @@
 
       <!-- Deleted -->
       <div
-        class="bg-white dark:bg-[#030308] p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+        class="bg-white dark:bg-ink p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
         :class="selectedAccountStatus === 'deleted' ? 'ring-1 ring-inset ring-red-500' : ''"
         @click="filterByStatus('deleted')"
       >
@@ -78,7 +78,7 @@
 
       <!-- Total -->
       <div
-        class="bg-white dark:bg-[#030308] p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+        class="bg-white dark:bg-ink p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
         :class="!selectedAccountStatus ? 'ring-1 ring-inset ring-indigo-500' : ''"
         @click="filterByStatus('')"
       >
@@ -104,7 +104,7 @@
             @input="handleSearch"
             type="text"
             placeholder="Cari nama, username, atau email..."
-            class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+            class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
           />
         </div>
 
@@ -112,7 +112,7 @@
         <select
           v-model="selectedRole"
           @change="handleFilter"
-          class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+          class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
         >
           <option value="">Semua Peran</option>
           <option value="superadmin">Superadmin</option>
@@ -124,7 +124,7 @@
         <select
           v-model="selectedVerification"
           @change="handleFilter"
-          class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+          class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
         >
           <option value="">Status Verifikasi</option>
           <option value="true">Terverifikasi</option>
@@ -135,7 +135,7 @@
         <select
           v-model="sortBy"
           @change="handleFilter"
-          class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+          class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
         >
           <option value="created_desc">Terbaru</option>
           <option value="created_asc">Terlama</option>
@@ -184,7 +184,7 @@
     </div>
 
     <!-- Users Table -->
-    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
 
       <!-- Table Top Bar -->
       <div class="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-white/2">

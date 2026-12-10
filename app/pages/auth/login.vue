@@ -1,13 +1,13 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308] flex">
+    <div class="min-h-screen bg-white dark:bg-ink flex">
 
         <!-- Left: Branding panel (desktop) -->
-        <div class="hidden lg:flex flex-col justify-between w-[45%] bg-[#030308] p-12 border-r border-white/6">
+        <div class="hidden lg:flex flex-col justify-between w-[45%] bg-ink p-12 border-r border-white/6">
             <NuxtLink to="/">
                 <img src="/img/logic_sekai.svg" alt="Logic Sekai" class="h-7 filter brightness-0 invert" />
             </NuxtLink>
             <div>
-                <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-400 mb-6">// LOGIC SEKAI</p>
+                <p class="text-xs text-indigo-400 mb-6">Logic sekai</p>
                 <h2 class="text-4xl xl:text-5xl font-black uppercase tracking-tight text-white leading-tight mb-6">
                     Produk Digital<br/>Berkualitas<br/>Tinggi.
                 </h2>
@@ -15,7 +15,7 @@
                     Platform distribusi aset digital untuk kreator dan pengembang Indonesia.
                 </p>
             </div>
-            <p class="font-mono text-xs text-white/20 tracking-widest">&copy; {{ new Date().getFullYear() }} LOGIC SEKAI</p>
+            <p class="text-xs text-white/20">&copy; {{ new Date().getFullYear() }} LOGIC SEKAI</p>
         </div>
 
         <!-- Right: Form panel -->
@@ -29,7 +29,7 @@
             </div>
 
             <div class="max-w-sm w-full mx-auto lg:mx-0">
-                <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 mb-3">// MASUK</p>
+                <p class="text-xs text-indigo-600 mb-3">Masuk</p>
                 <h1 class="text-2xl font-black uppercase tracking-tight text-gray-900 dark:text-white mb-8">
                     Selamat Datang Kembali
                 </h1>
@@ -37,7 +37,7 @@
                 <form @submit="onSubmit" class="space-y-5">
                     <FormField v-slot="{ componentField }" name="email">
                         <FormItem>
-                            <FormLabel class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-gray-400">Email</FormLabel>
+                            <FormLabel class="text-xs text-gray-500 dark:text-gray-500 dark:text-gray-400">Email</FormLabel>
                             <FormControl>
                                 <Input
                                     type="email"
@@ -52,7 +52,7 @@
 
                     <FormField v-slot="{ componentField }" name="password">
                         <FormItem>
-                            <FormLabel class="font-mono text-xs tracking-widest uppercase text-gray-500 dark:text-gray-400">Password</FormLabel>
+                            <FormLabel class="text-xs text-gray-500 dark:text-gray-500 dark:text-gray-400">Password</FormLabel>
                             <FormControl>
                                 <Input
                                     type="password"
@@ -72,7 +72,7 @@
                     <button
                         type="submit"
                         :disabled="isSubmitting"
-                        class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-2"
+                        class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
                     >
                         <Loader2 v-if="isSubmitting" class="w-4 h-4 animate-spin" />
                         {{ isSubmitting ? 'Memproses...' : 'Masuk' }}
@@ -81,12 +81,12 @@
 
                 <div class="mt-6 flex items-center gap-4">
                     <div class="flex-1 h-px bg-gray-100 dark:bg-white/6"></div>
-                    <span class="font-mono text-[10px] text-gray-300 dark:text-white/20 uppercase tracking-widest">atau</span>
+                    <span class="text-xs text-gray-300 dark:text-white/20">atau</span>
                     <div class="flex-1 h-px bg-gray-100 dark:bg-white/6"></div>
                 </div>
 
                 <div class="mt-6 space-y-3 text-center">
-                    <NuxtLink to="/auth/lupa-sandi" class="block font-mono text-xs text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors tracking-widest uppercase">
+                    <NuxtLink to="/auth/lupa-sandi" class="block text-xs text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                         Lupa password?
                     </NuxtLink>
                     <p class="text-xs text-gray-400 dark:text-gray-500">

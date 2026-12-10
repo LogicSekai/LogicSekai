@@ -21,7 +21,7 @@
         >
             <div
                 v-show="open"
-                class="absolute right-0 top-10 w-56 bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 shadow-xl z-50"
+                class="absolute right-0 top-10 w-56 bg-white dark:bg-ink border border-gray-100 dark:border-white/6 shadow-xl z-50"
             >
                 <!-- User info -->
                 <div class="px-4 py-3 border-b border-gray-100 dark:border-white/6">
@@ -55,8 +55,8 @@
 
                 <!-- Role badge -->
                 <div class="px-4 py-2 border-t border-gray-100 dark:border-white/6 flex items-center justify-between">
-                    <span class="font-mono text-[10px] uppercase tracking-widest text-gray-300 dark:text-white/20">Role</span>
-                    <span class="font-mono text-[10px] uppercase tracking-widest border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5">
+                    <span class="text-xs text-gray-300 dark:text-white/20">Role</span>
+                    <span class="text-xs border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5">
                         {{ user.role }}
                     </span>
                 </div>
@@ -76,11 +76,11 @@
     <!-- Not logged in -->
     <div v-else class="flex items-center gap-2">
         <NuxtLink to="/auth/login"
-            class="font-mono text-xs tracking-[0.12em] uppercase text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors px-3 py-2">
+            class="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors px-3 py-2">
             Masuk
         </NuxtLink>
         <NuxtLink to="/auth/register"
-            class="font-mono text-xs tracking-[0.12em] uppercase bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 transition-colors">
+            class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 transition-colors">
             Daftar
         </NuxtLink>
     </div>

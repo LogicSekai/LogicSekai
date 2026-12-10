@@ -678,7 +678,7 @@ const anyNeedsRotation = computed(() =>
     <!-- ── DELETE CONFIRM MODAL ──────────────────────────────────────── -->
     <Teleport to="body">
       <div v-if="showDeleteFor" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="showDeleteFor = null">
-        <div class="bg-white dark:bg-[#0d0d14] border border-gray-100 dark:border-white/8 w-full max-w-sm p-6 space-y-4">
+        <div class="bg-white dark:bg-ink-panel border border-gray-100 dark:border-white/8 w-full max-w-sm p-6 space-y-4">
           <div class="flex items-center gap-3">
             <AlertTriangle class="w-5 h-5 text-red-500 shrink-0" />
             <h3 class="font-bold text-gray-900 dark:text-white">Hapus Konfigurasi {{ PROVIDERS[showDeleteFor].label }}?</h3>
@@ -705,7 +705,7 @@ const anyNeedsRotation = computed(() =>
     <!-- ── ROTATE KEY CONFIRM MODAL ──────────────────────────────────── -->
     <Teleport to="body">
       <div v-if="showRotateConfirm" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" @click.self="showRotateConfirm = false">
-        <div class="bg-white dark:bg-[#0d0d14] border border-gray-100 dark:border-white/8 w-full max-w-sm p-6 space-y-4">
+        <div class="bg-white dark:bg-ink-panel border border-gray-100 dark:border-white/8 w-full max-w-sm p-6 space-y-4">
           <div class="flex items-center gap-3">
             <KeyRound class="w-5 h-5 text-purple-600 shrink-0" />
             <h3 class="font-bold text-gray-900 dark:text-white">Rotasi Enkripsi Key?</h3>

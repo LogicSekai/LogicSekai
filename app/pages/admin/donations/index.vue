@@ -494,7 +494,7 @@ function formatStellarExpiry(iso: string | null) {
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
         @click.self="closeDetail"
       >
-        <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+        <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
 
           <!-- Modal header -->
           <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
@@ -590,7 +590,7 @@ function formatStellarExpiry(iso: string | null) {
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
         @click.self="closeGift"
       >
-        <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+        <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
 
           <!-- Modal header -->
           <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
@@ -631,7 +631,7 @@ function formatStellarExpiry(iso: string | null) {
                 <!-- Search results dropdown -->
                 <div
                   v-if="giftResults.length > 0 && !giftSelected"
-                  class="absolute z-10 left-0 right-0 top-full border border-t-0 border-gray-200 dark:border-white/10 bg-white dark:bg-[#0d0d14] shadow-lg max-h-56 overflow-y-auto"
+                  class="absolute z-10 left-0 right-0 top-full border border-t-0 border-gray-200 dark:border-white/10 bg-white dark:bg-ink-panel shadow-lg max-h-56 overflow-y-auto"
                 >
                   <button
                     v-for="u in giftResults"

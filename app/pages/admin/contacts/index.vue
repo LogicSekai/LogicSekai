@@ -235,7 +235,7 @@ const statsCards = computed(() => [
             <div
                 v-for="stat in statsCards"
                 :key="stat.label"
-                class="bg-white dark:bg-[#030308] p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+                class="bg-white dark:bg-ink p-5 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
                 :class="filterStatus === stat.filter ? 'ring-1 ring-indigo-500 ring-inset' : ''"
                 @click="filterStatus = stat.filter; pagination.page = 1"
             >
@@ -262,7 +262,7 @@ const statsCards = computed(() => [
                     @input="debouncedSearch"
                     type="text"
                     placeholder="Cari nama, email, atau subjek..."
-                    class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+                    class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
                 />
                 <button v-if="searchQuery" @click="searchQuery = ''; debouncedSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-white">
                     <X class="w-4 h-4" />
@@ -270,7 +270,7 @@ const statsCards = computed(() => [
             </div>
             <select
                 v-model="filterType"
-                class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+                class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
             >
                 <option value="">Semua Tipe</option>
                 <option value="general">Umum</option>
@@ -409,7 +409,7 @@ const statsCards = computed(() => [
                     >
                         <div
                             v-if="selectedMessage"
-                            class="ml-auto relative w-full max-w-xl h-full bg-white dark:bg-[#030308] border-l border-gray-100 dark:border-white/6 flex flex-col overflow-hidden"
+                            class="ml-auto relative w-full max-w-xl h-full bg-white dark:bg-ink border-l border-gray-100 dark:border-white/6 flex flex-col overflow-hidden"
                         >
                             <!-- Panel Header -->
                             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6 shrink-0">

@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12 max-w-4xl">
     <nav class="font-mono text-[10px] uppercase tracking-[0.15em] text-gray-400 flex items-center gap-2 mb-6" aria-label="Breadcrumb">
-      <NuxtLink to="/omo" class="hover:text-[#EC6436] transition-colors">Omo Ecosystem</NuxtLink>
+      <NuxtLink to="/omo" class="hover:text-brand-500 transition-colors">Omo Ecosystem</NuxtLink>
       <ChevronRight class="w-3 h-3" />
       <span class="text-gray-900 dark:text-white">OmoRide Plus</span>
     </nav>
@@ -33,7 +33,7 @@
 
     <!-- Paket -->
     <div class="grid sm:grid-cols-2 gap-4 mb-10">
-      <section v-for="p in PLANS" :key="p.id" class="border p-5 flex flex-col" :class="p.id === 'plus' ? 'border-[#FF7A4F]' : 'border-gray-200 dark:border-white/10'">
+      <section v-for="p in PLANS" :key="p.id" class="border p-5 flex flex-col" :class="p.id === 'plus' ? 'border-brand-400' : 'border-gray-200 dark:border-white/10'">
         <h2 class="font-black text-xl uppercase text-gray-900 dark:text-white">{{ p.name }}</h2>
         <p class="text-xs text-gray-500 mt-1">{{ p.tagline }}</p>
         <ul class="mt-4 space-y-1.5 text-sm text-gray-700 dark:text-gray-300 flex-1">
@@ -106,7 +106,7 @@ const verifyOk = ref(false)
 const canPay = computed(() => open.value && !(sub.value?.source === 'play' && sub.value?.plan !== 'free'))
 
 const cls = {
-  primary: 'inline-flex flex-col items-center justify-center px-3 py-2.5 bg-[#FF7A4F] hover:bg-[#EC6436] disabled:opacity-40 text-white font-bold text-sm transition-colors',
+  primary: 'inline-flex flex-col items-center justify-center px-3 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white font-bold text-sm transition-colors',
   ghost: 'inline-flex flex-col items-center justify-center px-3 py-2.5 border border-gray-200 dark:border-white/10 text-gray-800 dark:text-gray-100 hover:border-gray-900 dark:hover:border-white font-bold text-sm transition-colors disabled:opacity-40',
 }
 

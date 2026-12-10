@@ -220,7 +220,7 @@ onMounted(() => {
         v-for="card in statCards.slice(0, 4)"
         :key="card.label"
         :to="card.to"
-        class="bg-white dark:bg-[#030308] p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
+        class="bg-white dark:bg-ink p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
       >
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">{{ card.label }}</p>
@@ -243,7 +243,7 @@ onMounted(() => {
         v-for="card in statCards.slice(4)"
         :key="card.label"
         :to="card.to"
-        class="bg-white dark:bg-[#030308] p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
+        class="bg-white dark:bg-ink p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
       >
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">{{ card.label }}</p>

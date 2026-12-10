@@ -20,7 +20,7 @@
                 <div class="flex flex-col lg:flex-row gap-6">
                     <!-- Main -->
                     <div class="flex-1 min-w-0 space-y-4">
-                        <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                        <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
                                 Judul <span class="text-red-500">*</span>
                             </label>
@@ -31,7 +31,7 @@
                                 class="w-full text-xl font-bold bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-white/20"
                             />
                         </div>
-                        <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                        <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">Deskripsi</label>
                             <textarea
                                 v-model="form.description"
@@ -41,7 +41,7 @@
                         </div>
 
                         <!-- Chapter list for this book -->
-                        <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6">
+                        <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6">
                             <div class="px-5 py-4 border-b border-gray-100 dark:border-white/6 flex items-center justify-between">
                                 <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-400">Daftar Bab</p>
                                 <NuxtLink
@@ -92,7 +92,7 @@
                     <!-- Sidebar -->
                     <div class="lg:w-72 space-y-4">
                         <!-- Publish -->
-                        <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                        <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                             <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Status</p>
                             <select v-model="form.status" class="w-full bg-transparent border border-gray-200 dark:border-white/10 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors mb-4">
                                 <option value="draft">Draft</option>
@@ -110,7 +110,7 @@
                         </div>
 
                         <!-- Thumbnail -->
-                        <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                        <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                             <div class="flex items-center justify-between mb-3">
                                 <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 block">Thumbnail</label>
                                 <span class="font-mono text-[9px] text-gray-400">600×800px (3:4)</span>

@@ -79,7 +79,7 @@
 
         <!-- Delete confirm modal -->
         <div v-if="deleteTarget" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div class="bg-white dark:bg-[#0e0e18] border border-gray-100 dark:border-white/10 p-6 w-full max-w-sm mx-4 space-y-4">
+            <div class="bg-white dark:bg-ink-raised border border-gray-100 dark:border-white/10 p-6 w-full max-w-sm mx-4 space-y-4">
                 <h3 class="font-black uppercase tracking-tight text-gray-900 dark:text-white">Hapus Buku?</h3>
                 <p class="text-sm text-gray-500 dark:text-gray-400">
                     Menghapus "<strong>{{ deleteTarget.title }}</strong>" akan menghapus semua bab di dalamnya. Tindakan ini tidak dapat dibatalkan.

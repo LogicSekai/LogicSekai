@@ -40,7 +40,7 @@
         <Teleport to="body">
             <div v-if="showSuccessModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                 <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="showSuccessModal = false"></div>
-                <div class="relative z-10 w-full max-w-sm bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+                <div class="relative z-10 w-full max-w-sm bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                     <div class="px-6 py-5 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-600">// {{ modalTitle }}</p>
                     </div>

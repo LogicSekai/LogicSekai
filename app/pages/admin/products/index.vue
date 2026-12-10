@@ -15,7 +15,7 @@
       <div
         v-for="stat in statsCards"
         :key="stat.label"
-        class="bg-white dark:bg-[#030308] p-5 transition-colors"
+        class="bg-white dark:bg-ink p-5 transition-colors"
         :class="[
           stat.filter !== null ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2' : '',
           stat.filter !== null && filterStatus === stat.filter ? 'ring-1 ring-sky-500 ring-inset' : ''
@@ -47,13 +47,13 @@
           @input="debouncedSearch"
           type="text"
           placeholder="Cari judul atau slug produk..."
-          class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-sky-400 dark:focus:border-sky-500/60 transition-colors"
+          class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-sky-400 dark:focus:border-sky-500/60 transition-colors"
         />
       </div>
       <select
         v-model="filterStatus"
         @change="() => { pagination.page = 1; fetchProducts() }"
-        class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-sky-400 dark:focus:border-sky-500/60 transition-colors"
+        class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-sky-400 dark:focus:border-sky-500/60 transition-colors"
       >
         <option value="">Semua Status</option>
         <option value="published">Published</option>
@@ -76,7 +76,7 @@
     </div>
 
     <!-- Table -->
-    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
 
       <!-- Loading -->
       <div v-if="loading" class="py-16 text-center">

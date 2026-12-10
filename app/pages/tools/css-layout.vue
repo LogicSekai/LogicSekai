@@ -117,7 +117,7 @@ const FLEX_WIDTHS = [60, 80, 50, 100, 70, 90, 55, 75, 85, 65, 95, 45]
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- PAGE HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">

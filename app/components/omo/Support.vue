@@ -1,12 +1,12 @@
 <template>
   <section aria-labelledby="omo-support-title">
     <div class="mb-6">
-      <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] dark:text-[#FF7A4F] mb-2">// DUKUNG PROYEK</p>
+      <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-600 dark:text-brand-400 mb-2">// DUKUNG PROYEK</p>
       <h2 id="omo-support-title" class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white">
         {{ app ? `Dukung ${app.name}` : 'Dukung Omo Ecosystem' }}
       </h2>
       <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-2xl">
-        Semua aplikasi Omo gratis. Donasi, sponsor, dan kontribusi kamu yang membuat pengembangan terus berjalan.
+        Aplikasi Omo gratis dipakai. Donasi, sponsor, dan kontribusi kamu yang membuat pengembangan terus berjalan.
       </p>
     </div>
 
@@ -60,8 +60,28 @@
         </a>
       </div>
 
+      <!-- Aplikasi Google Play: ulasan, karena kodenya tidak dibuka -->
+      <div v-if="app?.playUrl" class="p-6 flex flex-col">
+        <div class="w-9 h-9 bg-brand-400/10 flex items-center justify-center mb-4">
+          <Star class="w-4 h-4 text-brand-600 dark:text-brand-400" />
+        </div>
+        <h3 class="font-black text-sm uppercase tracking-tight text-gray-900 dark:text-white">Beri ulasan</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 mb-5 leading-relaxed flex-1">
+          Nilai {{ app.name }} di Google Play atau tulis masukan untuk versi berikutnya.
+        </p>
+        <a
+          :href="app.playUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-900 dark:bg-white hover:bg-gray-700 dark:hover:bg-gray-200 text-white dark:text-gray-900 font-bold text-xs uppercase tracking-wider transition-colors"
+        >
+          <Star class="w-3.5 h-3.5" /> Buka Google Play
+          <ExternalLink class="w-3 h-3 opacity-60" />
+        </a>
+      </div>
+
       <!-- GitHub -->
-      <div class="p-6 flex flex-col">
+      <div v-else class="p-6 flex flex-col">
         <div class="w-9 h-9 bg-gray-900/5 dark:bg-white/5 flex items-center justify-center mb-4">
           <Github class="w-4 h-4 text-gray-900 dark:text-white" />
         </div>
@@ -85,7 +105,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Heart, HandHeart, Github, ExternalLink, Coffee } from 'lucide-vue-next'
+import { Heart, HandHeart, Github, ExternalLink, Coffee, Star } from 'lucide-vue-next'
 import { OMO_GITHUB_ORG, OMO_SPONSOR_URL, OMO_KOFI_URL, OMO_TRAKTEER_URL, type OmoApp } from '~/data/omo'
 
 const props = defineProps<{ app?: OmoApp | null }>()

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="min-h-screen bg-white dark:bg-ink">
 
     <!-- Loading State -->
     <div v-if="pending" class="container mx-auto px-6 lg:px-10 py-16">
@@ -352,7 +352,7 @@
               v-for="rel in related"
               :key="rel.id"
               :to="`/artikel/${rel.slug}`"
-              class="bg-white dark:bg-[#030308] p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
+              class="bg-white dark:bg-ink p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
             >
               <div class="aspect-video w-full mb-4 overflow-hidden bg-gray-100 dark:bg-white/6">
                 <img

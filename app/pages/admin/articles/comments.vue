@@ -19,7 +19,7 @@
 
     <!-- Stats -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Komentar</p>
           <MessageSquareIcon class="h-4 w-4 text-indigo-500" />
@@ -27,7 +27,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ meta.total }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">semua komentar</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Tampil</p>
           <EyeIcon class="h-4 w-4 text-emerald-500" />
@@ -35,7 +35,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.visible }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">dapat dilihat publik</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Disembunyikan</p>
           <EyeOffIcon class="h-4 w-4 text-red-400" />
@@ -43,7 +43,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.hidden }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">tidak tampil publik</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Balasan</p>
           <MessageSquareReplyIcon class="h-4 w-4 text-violet-500" />
@@ -68,7 +68,7 @@
 
       <select
         v-model="filterHidden"
-        class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 transition-colors"
+        class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 transition-colors"
         @change="onFilterChange"
       >
         <option value="all">Semua Status</option>
@@ -243,7 +243,7 @@
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
         @click.self="replyTarget = null; replyContent = ''"
       >
-        <div class="bg-white dark:bg-[#0a0a12] border border-gray-100 dark:border-white/10 w-full max-w-md mx-4 p-6 space-y-4">
+        <div class="bg-white dark:bg-ink-sunken border border-gray-100 dark:border-white/10 w-full max-w-md mx-4 p-6 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-8 h-8 flex items-center justify-center bg-indigo-100 dark:bg-indigo-500/10">
               <CornerDownRightIcon class="h-4 w-4 text-indigo-500" />
@@ -295,7 +295,7 @@
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
         @click.self="deleteTarget = null"
       >
-        <div class="bg-white dark:bg-[#0a0a12] border border-gray-100 dark:border-white/10 w-full max-w-sm mx-4 p-6 space-y-4">
+        <div class="bg-white dark:bg-ink-sunken border border-gray-100 dark:border-white/10 w-full max-w-sm mx-4 p-6 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-8 h-8 flex items-center justify-center bg-red-100 dark:bg-red-500/10">
               <Trash2Icon class="h-4 w-4 text-red-500" />

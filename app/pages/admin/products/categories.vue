@@ -19,7 +19,7 @@
 
     <!-- Stat Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Kategori</p>
           <FolderIcon class="h-4 w-4 text-indigo-500" />
@@ -27,7 +27,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.total }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">dari {{ stats.totalCreators }} kreator</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Kategori Aktif</p>
           <CheckCircleIcon class="h-4 w-4 text-emerald-500" />
@@ -35,7 +35,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.active }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">dapat digunakan</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Non-aktif</p>
           <XCircleIcon class="h-4 w-4 text-red-400" />
@@ -43,7 +43,7 @@
         <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.inactive }}</p>
         <p class="font-mono text-[10px] text-gray-400 mt-2">dinonaktifkan</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Kreator</p>
           <UsersIcon class="h-4 w-4 text-violet-500" />
@@ -69,7 +69,7 @@
       <!-- Status filter -->
       <select
         v-model="statusFilter"
-        class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+        class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
       >
         <option value="all">Semua Status</option>
         <option value="active">Aktif</option>
@@ -79,7 +79,7 @@
       <!-- Creator filter -->
       <select
         v-model="creatorFilter"
-        class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+        class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
       >
         <option value="all">Semua Kreator</option>
         <option v-for="creator in uniqueCreators" :key="creator.id" :value="creator.id">

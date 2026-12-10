@@ -1,3 +1,5 @@
+/* Hallmark · redesign: polish · built: the project · aksen situs: indigo Tailwind; oranye brand-* (#EC6436) khusus OMO · genre: editorial (diinferensi) */
+/* critique: fokus keyboard, reduced-motion, overflow-x clip global; label mono berhuruf kapital di beranda/header/footer/auth jadi teks biasa */
 @import "tailwindcss";
 @import "tw-animate-css";
 /* Gaya konten artikel/bab/deskripsi produk (kelas `prose`) — wajib, tanpanya heading,
@@ -43,6 +45,80 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Oranye OMO (#EC6436) sebagai skala `brand-*`. KHUSUS halaman & bagian Omo Ecosystem
+     (/omo, section Omo di beranda). Aksen situs Logic Sekai tetap `indigo-*` bawaan Tailwind. */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  /* Permukaan gelap situs (sebelumnya hex literal di tiap komponen). */
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-panel: var(--ink-panel);
+  --color-ink-sunken: var(--ink-sunken);
+
+  /* Palet navy ekosistem OmoRide (section Omo di beranda & halaman /omo). */
+  --color-omo-navy-900: var(--omo-navy-900);
+  --color-omo-navy-800: var(--omo-navy-800);
+  --color-omo-navy-600: var(--omo-navy-600);
+  --color-omo-text: var(--omo-text);
+  --color-omo-muted: var(--omo-muted);
+  --color-omo-subtle: var(--omo-subtle);
+  --color-omo-sky: var(--omo-sky);
+}
+
+/* Skala oranye OMO. 500 = warna identitas. 600 ke atas lolos kontras AA untuk teks
+   di latar putih dan untuk teks putih di atasnya (600 = 4.8:1); 400 untuk teks di latar gelap. */
+:root {
+  --brand-50: #fff4ef;
+  --brand-100: #ffe6dc;
+  --brand-200: #ffcbb6;
+  --brand-300: #ffa987;
+  --brand-400: #ff7a4f;
+  --brand-500: #ec6436;
+  --brand-600: #c8481a;
+  --brand-700: #a63714;
+  --brand-800: #852d12;
+  --brand-900: #6b2711;
+  --brand-950: #3a1207;
+  --focus-ring: var(--color-indigo-600);
+  --selection-bg: var(--color-indigo-200);
+  --selection-fg: var(--color-indigo-950);
+
+  --ink: #030308;
+  --ink-raised: #0e0e18;
+  --ink-panel: #0d0d14;
+  --ink-sunken: #0a0a12;
+
+  --omo-navy-900: #141832;
+  --omo-navy-800: #1d2245;
+  --omo-navy-600: #323a6b;
+  --omo-text: #f1f3ff;
+  --omo-muted: #a3a9c9;
+  --omo-subtle: #8a90a6;
+  --omo-sky: #6ccff6;
+}
+.dark {
+  --focus-ring: var(--color-indigo-400);
+}
+/* Bagian OMO: cincin fokus & seleksi teks ikut oranye. */
+.omo-theme {
+  --focus-ring: var(--brand-600);
+  --selection-bg: var(--brand-200);
+  --selection-fg: var(--brand-950);
+}
+.dark .omo-theme,
+.dark.omo-theme {
+  --focus-ring: var(--brand-400);
 }
 
 :root {
@@ -122,5 +198,39 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Cegah geser horizontal di HP tanpa merusak position: sticky (clip, bukan hidden). */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Cincin fokus keyboard yang jelas di semua elemen interaktif, muncul seketika. */
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+
+  html {
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/* Hormati preferensi "kurangi gerakan" sistem: matikan animasi & transisi dekoratif. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

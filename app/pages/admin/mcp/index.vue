@@ -321,7 +321,7 @@ const actionLabel: Record<string, string> = {
     trash_restored_by_admin: 'Dipulihkan admin',
 }
 
-const inputCls = 'w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors'
+const inputCls = 'w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors'
 const btnGhost = 'flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-white/10 text-xs font-mono uppercase tracking-widest text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-400 dark:hover:border-white/25 transition-colors'
 const btnPrimary = 'flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono uppercase tracking-widest transition-colors disabled:opacity-50'
 </script>
@@ -363,7 +363,7 @@ const btnPrimary = 'flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-i
                 { label: 'Aktif', value: stats.active, icon: ShieldCheck, color: 'text-emerald-500' },
                 { label: 'Dicabut', value: stats.revoked, icon: ShieldAlert, color: 'text-red-500' },
                 { label: 'Kedaluwarsa', value: stats.expired, icon: Clock, color: 'text-yellow-500' },
-            ]" :key="s.label" class="bg-white dark:bg-[#030308] p-5">
+            ]" :key="s.label" class="bg-white dark:bg-ink p-5">
                 <component :is="s.icon" :class="['w-4 h-4 mb-3', s.color]" />
                 <p class="text-2xl font-black text-gray-900 dark:text-white">{{ isLoading ? '—' : s.value }}</p>
                 <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mt-1">{{ s.label }}</p>
@@ -486,7 +486,7 @@ const btnPrimary = 'flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-i
 
         <!-- Form modal -->
         <div v-if="showForm" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" @click.self="showForm = false">
-            <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0a0a12] border border-gray-200 dark:border-white/10 p-6 space-y-5">
+            <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-ink-sunken border border-gray-200 dark:border-white/10 p-6 space-y-5">
                 <div class="flex items-center justify-between">
                     <h2 class="font-black uppercase tracking-tight text-gray-900 dark:text-white">{{ editing ? 'Ubah klien' : 'Klien MCP baru' }}</h2>
                     <button class="text-gray-400 hover:text-gray-900 dark:hover:text-white" @click="showForm = false"><X class="w-4 h-4" /></button>
@@ -544,7 +544,7 @@ const btnPrimary = 'flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-i
 
         <!-- Secret reveal modal -->
         <div v-if="revealed" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-            <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0a0a12] border border-gray-200 dark:border-white/10 p-6 space-y-5">
+            <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-ink-sunken border border-gray-200 dark:border-white/10 p-6 space-y-5">
                 <div class="flex items-start gap-3 p-3 bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/30">
                     <AlertTriangle class="w-4 h-4 text-yellow-600 dark:text-yellow-400 mt-0.5 shrink-0" />
                     <p class="text-sm text-yellow-800 dark:text-yellow-200">
@@ -578,7 +578,7 @@ const btnPrimary = 'flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-i
 
         <!-- Confirm modal -->
         <div v-if="confirmAction" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" @click.self="confirmAction = null">
-            <div class="w-full max-w-md bg-white dark:bg-[#0a0a12] border border-gray-200 dark:border-white/10 p-6 space-y-4">
+            <div class="w-full max-w-md bg-white dark:bg-ink-sunken border border-gray-200 dark:border-white/10 p-6 space-y-4">
                 <h2 class="font-black uppercase tracking-tight text-gray-900 dark:text-white">{{ confirmText.title }}</h2>
                 <p class="text-sm text-gray-600 dark:text-gray-300">{{ confirmText.body }}</p>
                 <div class="flex justify-end gap-2">

@@ -34,19 +34,19 @@ const values = [
 </script>
 
 <template>
-  <section class="bg-white dark:bg-[#030308] border-t border-gray-100 dark:border-white/[0.06]">
+  <section class="bg-white dark:bg-ink border-t border-gray-100 dark:border-white/[0.06]">
     <div class="container mx-auto px-6 lg:px-10">
 
       <!-- Section header -->
       <div class="py-16 lg:py-20 border-b border-gray-100 dark:border-white/[0.06]">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400">// KENAPA LOGIC SEKAI</span>
+        <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Kenapa Logic Sekai</span>
         <div class="mt-5 flex flex-col lg:flex-row lg:items-end gap-6">
-          <h2 class="font-black uppercase tracking-tight leading-[0.9] text-gray-900 dark:text-white"
-            style="font-size: clamp(2.5rem, 6vw, 5rem)">
+          <h2 class="font-black uppercase tracking-tight leading-[0.9] min-w-0 [overflow-wrap:break-word] text-gray-900 dark:text-white"
+            style="font-size: clamp(2rem, 6vw, 5rem)">
             PLATFORM YANG<br />MEMBERDAYAKAN<br />KREATOR.
           </h2>
           <p class="lg:ml-auto lg:max-w-xs text-gray-500 dark:text-gray-400 text-sm leading-relaxed lg:pb-2">
-            Semua yang Anda butuhkan untuk membangun bisnis digital yang sukses — dalam satu platform yang powerful.
+            Semua yang Anda butuhkan untuk membangun bisnis digital yang sukses, dalam satu platform yang powerful.
           </p>
         </div>
       </div>
@@ -62,20 +62,20 @@ const values = [
           <span class="font-mono text-xs text-gray-300 dark:text-gray-700 w-6 shrink-0 pt-1.5">{{ String(i + 1).padStart(2, '0') }}</span>
 
           <!-- Icon box -->
-          <div class="w-9 h-9 border border-gray-200 dark:border-white/10 flex items-center justify-center shrink-0 group-hover:border-indigo-300 dark:group-hover:border-indigo-500/40 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/10 transition-all">
-            <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="w-9 h-9 border border-gray-200 dark:border-white/10 flex items-center justify-center shrink-0 group-hover:border-indigo-300 dark:group-hover:border-indigo-500/40 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-500/10 transition-colors">
+            <svg aria-hidden="true" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" :d="item.icon" />
             </svg>
           </div>
 
           <!-- Title -->
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm tracking-widest uppercase text-gray-900 dark:text-white">{{ item.title }}</h3>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white">{{ item.title }}</h3>
             <p class="mt-1.5 text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-xl">{{ item.description }}</p>
           </div>
 
           <!-- Arrow indicator -->
-          <svg class="w-4 h-4 text-gray-200 dark:text-gray-800 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors mt-1.5 shrink-0 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-4 h-4 text-gray-200 dark:text-gray-800 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors mt-1.5 shrink-0 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </div>

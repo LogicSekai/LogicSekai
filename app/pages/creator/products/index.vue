@@ -19,19 +19,19 @@
 
         <!-- Stats -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6 mb-8">
-            <div class="bg-white dark:bg-[#030308] p-5">
+            <div class="bg-white dark:bg-ink p-5">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Total Views</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ formatNumber(stats.totalViews) }}</p>
             </div>
-            <div class="bg-white dark:bg-[#030308] p-5">
+            <div class="bg-white dark:bg-ink p-5">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Total Sales</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ formatNumber(stats.totalSales) }}</p>
             </div>
-            <div class="bg-white dark:bg-[#030308] p-5">
+            <div class="bg-white dark:bg-ink p-5">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Total Revenue</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ formatPrice(stats.totalRevenue) }}</p>
             </div>
-            <div class="bg-white dark:bg-[#030308] p-5">
+            <div class="bg-white dark:bg-ink p-5">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Avg Rating</p>
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ stats.averageRating.toFixed(1) }}</p>
             </div>
@@ -44,7 +44,7 @@
                 <select
                     v-model="selectedStatus"
                     @change="loadProducts"
-                    class="bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-mono text-[11px] uppercase tracking-wider py-1.5 px-3 focus:outline-none focus:border-indigo-500">
+                    class="bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-mono text-[11px] uppercase tracking-wider py-1.5 px-3 focus:outline-none focus:border-indigo-500">
                     <option value="all">All</option>
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
@@ -56,7 +56,7 @@
                 <select
                     v-model="sortOrder"
                     @change="loadProducts"
-                    class="bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-mono text-[11px] uppercase tracking-wider py-1.5 px-3 focus:outline-none focus:border-indigo-500">
+                    class="bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 font-mono text-[11px] uppercase tracking-wider py-1.5 px-3 focus:outline-none focus:border-indigo-500">
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
                     <option value="popular">Most Popular</option>
@@ -185,7 +185,7 @@
 
     <!-- Delete Modal -->
     <div v-if="productToDelete" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
-        <div class="bg-white dark:bg-[#0d0d14] border border-gray-100 dark:border-white/6 w-full max-w-md p-6">
+        <div class="bg-white dark:bg-ink-panel border border-gray-100 dark:border-white/6 w-full max-w-md p-6">
             <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-red-500 mb-3">// DELETE PRODUCT</p>
             <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Are you sure?</h3>
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">

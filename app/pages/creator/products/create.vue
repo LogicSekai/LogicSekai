@@ -36,7 +36,7 @@
             <form @submit.prevent="handleSubmit" class="space-y-6">
 
                 <!-- Basic Information -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// BASIC INFORMATION</p>
                     </div>
@@ -134,7 +134,7 @@
                 </div>
 
                 <!-- Product Details & Metadata -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// DETAILS & METADATA</p>
                     </div>
@@ -167,7 +167,7 @@
                                 <select
                                     id="licenseType"
                                     v-model="formData.licenseType"
-                                    class="w-full px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                                    class="w-full px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                                     <option value="standard">Standard License</option>
                                     <option value="extended">Extended License</option>
                                     <option value="commercial">Commercial License</option>
@@ -179,7 +179,7 @@
                                 <select
                                     id="supportType"
                                     v-model="formData.supportType"
-                                    class="w-full px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                                    class="w-full px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                                     <option value="community">Community Support</option>
                                     <option value="email">Email Support</option>
                                     <option value="priority">Priority Support</option>
@@ -217,7 +217,7 @@
                                 <div v-for="(url, index) in formData.externalUrls" :key="index" class="flex items-center gap-2">
                                     <select
                                         v-model="url.type"
-                                        class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors text-sm">
+                                        class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors text-sm">
                                         <option value="demo">Demo</option>
                                         <option value="repository">Repository</option>
                                         <option value="documentation">Docs</option>
@@ -273,7 +273,7 @@
                 </div>
 
                 <!-- Pricing & Stock -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// PRICING & STOCK</p>
                     </div>
@@ -307,7 +307,7 @@
                                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Stock Type <span class="text-red-500">*</span></label>
                                 <select
                                     v-model="formData.stockType"
-                                    class="w-full px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                                    class="w-full px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                                     <option value="unlimited">Unlimited</option>
                                     <option value="limited">Limited</option>
                                 </select>
@@ -331,7 +331,7 @@
                                 <div class="space-y-2">
                                     <select
                                         v-model="formData.discountType"
-                                        class="w-full px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                                        class="w-full px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                                         <option value="">No Discount</option>
                                         <option value="percentage">Percentage</option>
                                         <option value="flat">Flat Amount</option>
@@ -367,7 +367,7 @@
                 </div>
 
                 <!-- Media & Files -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// MEDIA & FILES</p>
                     </div>
@@ -472,7 +472,7 @@
                 </div>
 
                 <!-- Categories -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// CATEGORIES</p>
                     </div>
@@ -497,7 +497,7 @@
                 </div>
 
                 <!-- Publication Settings -->
-                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+                <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
                     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6">
                         <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">// PUBLICATION</p>
                     </div>
@@ -506,7 +506,7 @@
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Status</label>
                             <select
                                 v-model="formData.status"
-                                class="w-full max-w-xs px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                                class="w-full max-w-xs px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 transition-colors">
                                 <option value="draft">Draft</option>
                                 <option value="published">Published</option>
                             </select>

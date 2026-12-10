@@ -84,7 +84,7 @@ async function copyCode() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- PAGE HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">
@@ -251,7 +251,7 @@ async function copyCode() {
                                 <label class="block font-mono text-[0.6rem] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1.5">og:type</label>
                                 <select
                                     v-model="ogType"
-                                    class="w-full px-3 py-2.5 font-mono text-xs border border-gray-200 dark:border-white/10 bg-white dark:bg-[#030308] focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 text-gray-900 dark:text-white transition-colors cursor-pointer"
+                                    class="w-full px-3 py-2.5 font-mono text-xs border border-gray-200 dark:border-white/10 bg-white dark:bg-ink focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 text-gray-900 dark:text-white transition-colors cursor-pointer"
                                 >
                                     <option value="website">website</option>
                                     <option value="article">article</option>
@@ -265,7 +265,7 @@ async function copyCode() {
                                 <label class="block font-mono text-[0.6rem] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1.5">twitter:card</label>
                                 <select
                                     v-model="twitterCard"
-                                    class="w-full px-3 py-2.5 font-mono text-xs border border-gray-200 dark:border-white/10 bg-white dark:bg-[#030308] focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 text-gray-900 dark:text-white transition-colors cursor-pointer"
+                                    class="w-full px-3 py-2.5 font-mono text-xs border border-gray-200 dark:border-white/10 bg-white dark:bg-ink focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 text-gray-900 dark:text-white transition-colors cursor-pointer"
                                 >
                                     <option value="summary_large_image">summary_large_image</option>
                                     <option value="summary">summary</option>

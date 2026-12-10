@@ -89,7 +89,7 @@
                         <p class="font-mono text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">Ulasan <span class="text-gray-300 dark:text-white/20">(opsional)</span></p>
                         <textarea v-model="editForm.text" rows="4" maxlength="2000"
                             placeholder="Bagikan pengalaman Anda..."
-                            class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
+                            class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
                         </textarea>
                         <p class="font-mono text-[9px] text-gray-300 dark:text-white/20 text-right mt-0.5">{{ editForm.text.length }}/2000</p>
                     </div>
@@ -142,7 +142,7 @@
                         <textarea v-model="form.text" rows="4"
                             placeholder="Bagikan pengalaman Anda menggunakan produk ini..."
                             maxlength="2000"
-                            class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
+                            class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
                         </textarea>
                         <p class="font-mono text-[9px] text-gray-300 dark:text-white/20 text-right mt-0.5">{{ form.text.length }}/2000</p>
                     </div>

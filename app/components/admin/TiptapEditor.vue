@@ -220,19 +220,19 @@ function insertImage() {
 .tiptap-content .tiptap ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .tiptap-content .tiptap ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 0.75rem; }
 .tiptap-content .tiptap li { margin-bottom: 0.25rem; }
-.tiptap-content .tiptap blockquote { border-left: 3px solid #6366f1; padding-left: 1rem; color: #6b7280; font-style: italic; margin-bottom: 0.75rem; }
+.tiptap-content .tiptap blockquote { border-left: 3px solid var(--color-indigo-500); padding-left: 1rem; color: #6b7280; font-style: italic; margin-bottom: 0.75rem; }
 .tiptap-content .tiptap code { background: #f3f4f6; color: #4338ca; padding: 0.125rem 0.375rem; font-size: 0.85em; font-family: monospace; }
 .tiptap-content .tiptap pre { background: #1e1e2e; color: #cdd6f4; padding: 1rem; margin-bottom: 0.75rem; overflow-x: auto; }
 .tiptap-content .tiptap pre code { background: transparent; color: inherit; padding: 0; font-size: 0.875rem; }
 .tiptap-content .tiptap hr { border: none; border-top: 1px solid #e5e7eb; margin: 1.5rem 0; }
 .tiptap-content .tiptap img { max-width: 100%; height: auto; margin: 1rem 0; }
-.tiptap-content .tiptap a { color: #6366f1; text-decoration: underline; }
+.tiptap-content .tiptap a { color: var(--color-indigo-500); text-decoration: underline; }
 .dark .tiptap-content .tiptap h1,
 .dark .tiptap-content .tiptap h2,
 .dark .tiptap-content .tiptap h3,
 .dark .tiptap-content .tiptap p,
 .dark .tiptap-content .tiptap li { color: #e5e7eb; }
 .dark .tiptap-content .tiptap code { background: rgba(255,255,255,0.08); color: #a5b4fc; }
-.dark .tiptap-content .tiptap blockquote { border-color: #6366f1; color: #9ca3af; }
+.dark .tiptap-content .tiptap blockquote { border-color: var(--color-indigo-500); color: #9ca3af; }
 .dark .tiptap-content .tiptap hr { border-color: rgba(255,255,255,0.08); }
 </style>

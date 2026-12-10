@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
         <!-- Loading -->
         <div v-if="pending" class="max-w-6xl mx-auto px-4 py-16 flex gap-8">
             <div class="flex-1 space-y-4">

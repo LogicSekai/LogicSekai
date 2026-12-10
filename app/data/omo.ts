@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { Car, Globe, AudioWaveform, Sparkles } from 'lucide-vue-next'
+import { Car, Globe, AudioWaveform, Navigation, Sparkles } from 'lucide-vue-next'
 import type { OmoReleaseState } from '~/composables/useGithubReleases'
 
 /**
@@ -36,6 +36,8 @@ export interface OmoApp {
   iconSrc: string | null
   /** Halaman detail /omo/<slug> sudah ada? */
   hasDetail: boolean
+  /** Halaman Google Play (null = tidak di Play; status dan unduhan diambil dari GitHub) */
+  playUrl: string | null
   /** Repo GitHub aplikasi untuk tombol (null = pakai githubRepo bila repo sudah ada) */
   repo: string | null
   /** "owner/name" yang diperiksa di GitHub: status rilis, versi, dan jumlah unduhan */
@@ -50,24 +52,57 @@ export const OMO_KOFI_URL = 'https://ko-fi.com/logicsekai'
 export const OMO_TRAKTEER_URL = 'https://trakteer.id/kwaii'
 export const OMO_CONTACT_EMAIL = 'logicsekai@gmail.com'
 
-const LICENSE_TBD: OmoLicense = {
-  name: 'Belum ditentukan',
-  note: 'Lisensi ditetapkan saat kode sumber dirilis publik.',
+const LICENSE_PROPRIETARY: OmoLicense = {
+  name: 'Hak cipta Logic Sekai',
+  note: 'Gratis di Google Play. Kode sumber tidak dibuka.',
   url: null,
-  final: false,
+  final: true,
 }
 
 export const omoApps: OmoApp[] = [
+  {
+    slug: 'omoride',
+    name: 'OmoRide',
+    tagline: 'Dasbor berkendara untuk motor listrik OMO',
+    description:
+      'Layar motor OMO jadi tampilan berkendara milikmu sendiri: peta dan navigasi, musik, cuaca, pesan masuk, konvoi, dan catatan perjalanan. Terhubung dari HP lewat Wi-Fi Direct dan dikendalikan dengan joystick setang.',
+    status: 'TERSEDIA',
+    icon: Navigation,
+    iconSrc: '/img/omo/omoride-icon.svg',
+    hasDetail: true,
+    playUrl: 'https://play.google.com/store/apps/details?id=com.logicsekai.omoride',
+    repo: null,
+    githubRepo: null,
+    license: { ...LICENSE_PROPRIETARY, note: 'Gratis di Google Play, dengan langganan Plus opsional. Kode sumber tidak dibuka.' },
+    tags: ['NAVIGASI', 'KONVOI', 'WI-FI DIRECT'],
+  },
+  {
+    slug: 'omovibe',
+    name: 'OmoVibe',
+    tagline: 'Soundboard dengan pad atau tombol Bluetooth',
+    description:
+      'Tekan tombol, efek suara langsung diputar. Pakai pad di layar atau perangkat tombol Bluetooth, dengan suara bawaan atau file audio sendiri. Tanpa iklan, akun, dan akses internet.',
+    status: 'TERSEDIA',
+    icon: AudioWaveform,
+    iconSrc: '/img/omo/omovibe-icon.svg',
+    hasDetail: true,
+    playUrl: 'https://play.google.com/store/apps/details?id=com.logicsekai.omovibe',
+    repo: null,
+    githubRepo: null,
+    license: LICENSE_PROPRIETARY,
+    tags: ['AUDIO', 'SOUNDBOARD', 'BLUETOOTH'],
+  },
   {
     slug: 'omoauto',
     name: 'OmoAuto',
     tagline: 'Android Auto di layar motor OMOWAY',
     description:
-      'Aplikasi inti Omo Ecosystem. OmoAuto menjadi head unit Android Auto virtual di HP, lalu mengirim tampilannya ke layar motor OMOWAY lewat Wi-Fi Direct: navigasi, musik, dan aplikasi Android Auto langsung di dashboard.',
+      'OmoAuto menjadi head unit Android Auto virtual di HP, lalu mengirim tampilannya ke layar motor OMOWAY lewat Wi-Fi Direct: navigasi, musik, dan aplikasi Android Auto langsung di dashboard.',
     status: 'DALAM PENGEMBANGAN',
     icon: Car,
     iconSrc: '/img/omo/omoauto-icon.svg',
     hasDetail: true,
+    playUrl: null,
     repo: 'https://github.com/LogicSekai/OmoAuto',
     githubRepo: 'LogicSekai/OmoAuto',
     license: {
@@ -88,6 +123,7 @@ export const omoApps: OmoApp[] = [
     icon: Globe,
     iconSrc: '/img/omo/omoweb-icon.svg',
     hasDetail: true,
+    playUrl: null,
     repo: 'https://github.com/LogicSekai/OmoWeb',
     githubRepo: 'LogicSekai/OmoWeb',
     license: {
@@ -99,21 +135,6 @@ export const omoApps: OmoApp[] = [
     tags: ['BROWSER', 'YOUTUBE', 'OPEN SOURCE'],
   },
   {
-    slug: 'omovibe',
-    name: 'OmoVibe',
-    tagline: 'Soundboard & efek suara',
-    description:
-      'Putar efek suara dan klip audio favorit lewat speaker Bluetooth kendaraan. Satu ketukan, langsung bunyi.',
-    status: 'SEGERA HADIR',
-    icon: AudioWaveform,
-    iconSrc: null,
-    hasDetail: false,
-    repo: null,
-    githubRepo: 'LogicSekai/OmoVibe',
-    license: LICENSE_TBD,
-    tags: ['AUDIO', 'SOUNDBOARD'],
-  },
-  {
     slug: 'omoz',
     name: 'OmoZ',
     tagline: 'Suara mesin untuk kendaraan listrik',
@@ -123,6 +144,7 @@ export const omoApps: OmoApp[] = [
     icon: Sparkles,
     iconSrc: '/img/omo/omoz-icon.svg',
     hasDetail: true,
+    playUrl: null,
     repo: 'https://github.com/LogicSekai/OmoZ',
     githubRepo: 'LogicSekai/OmoZ',
     license: {
@@ -148,15 +170,16 @@ export interface OmoResolvedStatus {
 }
 
 /**
- * Status otomatis dari GitHub:
+ * Aplikasi dengan playUrl selalu "DI GOOGLE PLAY". Selain itu, status otomatis dari GitHub:
  * - sudah ada rilis            → "RILIS v<versi>"
  * - repo ada, belum ada rilis  → "DALAM PENGEMBANGAN"
  * - repo tidak ditemukan       → "SEGERA HADIR"
  * Selama memeriksa atau saat GitHub tidak bisa dihubungi, dipakai status cadangan di data.
  */
-export function resolveOmoStatus(app: OmoApp, rel: OmoReleaseState): OmoResolvedStatus {
+export function resolveOmoStatus(app: OmoApp, rel?: OmoReleaseState): OmoResolvedStatus {
+  if (app.playUrl) return { key: 'TERSEDIA', label: 'DI GOOGLE PLAY', repoUrl: null }
   const ghUrl = app.githubRepo ? `https://github.com/${app.githubRepo}` : null
-  if (!app.githubRepo || rel.notFound) {
+  if (!app.githubRepo || !rel || rel.notFound) {
     return { key: 'SEGERA HADIR', label: 'SEGERA HADIR', repoUrl: null }
   }
   if (rel.loading || rel.error) {

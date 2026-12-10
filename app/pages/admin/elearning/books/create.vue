@@ -16,7 +16,7 @@
                 <!-- Main -->
                 <div class="flex-1 min-w-0 space-y-4">
                     <!-- Title -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
                             Judul <span class="text-red-500">*</span>
                         </label>
@@ -33,7 +33,7 @@
                     </div>
 
                     <!-- Description -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
                             Deskripsi
                         </label>
@@ -55,7 +55,7 @@
                 <!-- Sidebar -->
                 <div class="lg:w-72 space-y-4">
                     <!-- Publish -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-4">Publikasi</p>
                         <div class="space-y-2">
                             <button
@@ -80,7 +80,7 @@
                     </div>
 
                     <!-- Thumbnail -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <div class="flex items-center justify-between mb-3">
                             <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400">Thumbnail</label>
                             <span class="font-mono text-[9px] text-gray-400">600×800px (3:4)</span>

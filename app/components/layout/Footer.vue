@@ -1,5 +1,5 @@
 ﻿<template>
-    <footer class="bg-white dark:bg-[#030308] border-t border-gray-100 dark:border-white/6">
+    <footer class="bg-white dark:bg-ink border-t border-gray-100 dark:border-white/6">
 
         <!-- Main grid -->
         <div class="container mx-auto px-6 lg:px-10">
@@ -20,10 +20,10 @@
                     <div class="flex gap-2">
                         <a v-for="(social, name) in socials" :key="name" :href="social.url"
                             target="_blank" rel="noopener noreferrer"
-                            class="w-9 h-9 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-600 hover:border-indigo-600 transition-all"
+                            class="w-9 h-9 border border-gray-200 dark:border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-indigo-600 hover:border-indigo-600 transition-colors"
                             :aria-label="name"
                         >
-                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" v-html="social.icon"></svg>
+                            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" v-html="social.icon"></svg>
                         </a>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
 
                     <!-- Platform -->
                     <div>
-                        <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-5">// PLATFORM</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Platform</p>
                         <ul class="space-y-3">
                             <li><NuxtLink to="/products" class="text-sm text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Jelajahi Produk</NuxtLink></li>
                             <li><NuxtLink to="/auth/register" class="text-sm text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Daftar Kreator</NuxtLink></li>
@@ -44,7 +44,7 @@
 
                     <!-- Resources -->
                     <div>
-                        <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-5">// RESOURCES</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Resources</p>
                         <ul class="space-y-3">
                             <li><NuxtLink to="/tentang-kami" class="text-sm text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Tentang Kami</NuxtLink></li>
                             <li><NuxtLink to="/faq" class="text-sm text-gray-500 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">FAQ</NuxtLink></li>
@@ -55,7 +55,7 @@
 
                     <!-- Newsletter -->
                     <div>
-                        <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400 mb-5">// NEWSLETTER</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Newsletter</p>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
                             Update terbaru tentang produk dan promosi eksklusif.
                         </p>
@@ -65,8 +65,8 @@
                                 placeholder="Email Anda"
                                 class="w-full px-4 py-2.5 bg-transparent border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
                             />
-                            <button type="submit" class="w-full px-4 py-2.5 bg-indigo-600 text-white font-bold text-xs tracking-[0.15em] uppercase hover:bg-indigo-500 transition-colors">
-                                BERLANGGANAN
+                            <button type="submit" class="w-full px-4 py-2.5 bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-500 transition-colors">
+                                Berlangganan
                             </button>
                         </form>
                     </div>
@@ -75,15 +75,15 @@
 
             <!-- Bottom bar -->
             <div class="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="font-mono text-xs text-gray-400 dark:text-gray-600">
+                <p class="text-xs text-gray-500 dark:text-gray-400">
                     © 2020 – {{ new Date().getFullYear() }}
                     <span class="text-gray-700 dark:text-gray-400">Logic Sekai Community</span>.
                     All rights reserved.
                 </p>
                 <div class="flex items-center gap-6">
-                    <NuxtLink to="/kebijakan-privasi" class="font-mono text-xs text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors uppercase tracking-widest">Privacy</NuxtLink>
-                    <NuxtLink to="/syarat-ketentuan" class="font-mono text-xs text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors uppercase tracking-widest">Terms</NuxtLink>
-                    <NuxtLink to="/kebijakan-privasi" class="font-mono text-xs text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors uppercase tracking-widest">Cookies</NuxtLink>
+                    <NuxtLink to="/kebijakan-privasi" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Privacy</NuxtLink>
+                    <NuxtLink to="/syarat-ketentuan" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Terms</NuxtLink>
+                    <NuxtLink to="/kebijakan-privasi" class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Cookies</NuxtLink>
                 </div>
             </div>
         </div>

@@ -1,10 +1,10 @@
 ﻿<template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="min-h-screen bg-white dark:bg-ink">
 
     <!-- Page Header -->
     <div class="border-b border-gray-100 dark:border-white/6">
       <div class="container mx-auto px-6 lg:px-10 py-12 lg:py-16">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 mb-4">// JELAJAHI PRODUK</p>
+        <p class="text-xs text-indigo-600 mb-4">Jelajahi produk</p>
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <h1 class="text-4xl lg:text-5xl font-black uppercase tracking-tight text-gray-900 dark:text-white leading-none">
             SEMUA PRODUK<br class="hidden lg:block" />
@@ -41,7 +41,7 @@
       <!-- Featured Products -->
       <div v-if="!searchQuery && currentPage === 1 && featuredProducts.length > 0" class="mb-14">
         <div class="flex items-center gap-4 mb-6">
-          <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600">// FEATURED</p>
+          <p class="text-xs text-indigo-600">Featured</p>
           <div class="h-px bg-gray-100 dark:bg-white/6 flex-1"></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
@@ -56,7 +56,7 @@
 
       <!-- Search info -->
       <div v-if="searchQuery" class="mb-6 flex items-center gap-3">
-        <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400">
+        <p class="text-xs text-gray-500 dark:text-gray-400">
           {{ totalProducts }} HASIL UNTUK
         </p>
         <span class="font-mono text-xs text-gray-900 dark:text-white border border-gray-200 dark:border-white/10 px-2 py-0.5">"{{ searchQuery }}"</span>
@@ -64,14 +64,14 @@
 
       <!-- Section header for all products -->
       <div v-if="!searchQuery" class="flex items-center gap-4 mb-6">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600">// SEMUA PRODUK</p>
+        <p class="text-xs text-indigo-600">Semua produk</p>
         <div class="h-px bg-gray-100 dark:bg-white/6 flex-1"></div>
-        <p class="font-mono text-xs text-gray-400">{{ totalProducts }} PRODUK</p>
+        <p class="font-mono text-xs text-gray-500 dark:text-gray-400">{{ totalProducts }} PRODUK</p>
       </div>
 
       <!-- Loading State -->
       <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-        <div v-for="i in 8" :key="i" class="bg-white dark:bg-[#030308] p-5 animate-pulse">
+        <div v-for="i in 8" :key="i" class="bg-white dark:bg-ink p-5 animate-pulse">
           <div class="bg-gray-100 dark:bg-white/6 aspect-video w-full mb-4"></div>
           <div class="h-3 bg-gray-100 dark:bg-white/6 w-3/4 mb-2"></div>
           <div class="h-3 bg-gray-100 dark:bg-white/6 w-1/2"></div>
@@ -90,7 +90,7 @@
 
         <!-- Pagination -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p class="font-mono text-xs text-gray-400">
+          <p class="font-mono text-xs text-gray-500 dark:text-gray-400">
             {{ (currentPage - 1) * 20 + 1 }}â€“{{ Math.min(currentPage * 20, totalProducts) }} dari {{ totalProducts }} produk
           </p>
           <nav class="flex items-center gap-1">
@@ -113,7 +113,7 @@
                     : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-white/30 hover:text-gray-900 dark:hover:text-white'
                 ]"
               >{{ page }}</button>
-              <span v-else class="w-9 h-9 flex items-center justify-center font-mono text-xs text-gray-400">â€¦</span>
+              <span v-else class="w-9 h-9 flex items-center justify-center font-mono text-xs text-gray-500 dark:text-gray-400">â€¦</span>
             </template>
 
             <button
@@ -129,9 +129,9 @@
 
       <!-- Empty State -->
       <div v-else-if="!loading" class="py-24 flex flex-col items-center text-center border border-gray-100 dark:border-white/6">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-gray-300 dark:text-white/20 mb-4">// 0 HASIL</p>
+        <p class="text-xs text-gray-300 dark:text-white/20 mb-4">0 hasil</p>
         <p class="text-2xl font-black uppercase text-gray-900 dark:text-white mb-2">
-          {{ searchQuery ? 'PRODUK TIDAK DITEMUKAN' : 'BELUM ADA PRODUK' }}
+          {{ searchQuery ? 'Produk tidak ditemukan' : 'Belum ada produk' }}
         </p>
         <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
           {{ searchQuery ? 'Coba kata kunci lain' : 'Kembali lagi nanti' }}
@@ -139,9 +139,9 @@
         <button
           v-if="searchQuery"
           @click="clearSearch"
-          class="px-6 py-2.5 bg-indigo-600 text-white font-bold text-xs tracking-[0.15em] uppercase hover:bg-indigo-500 transition-colors"
+          class="px-6 py-2.5 bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-500 transition-colors"
         >
-          HAPUS PENCARIAN
+          Hapus pencarian
         </button>
       </div>
     </div>

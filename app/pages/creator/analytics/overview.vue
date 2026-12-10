@@ -84,7 +84,7 @@ const statusColor: Record<string, string> = {
     <template v-else>
       <!-- KPI Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-px border border-gray-100 dark:border-white/6 bg-gray-100 dark:bg-white/6">
-        <div class="bg-white dark:bg-[#030308] p-5">
+        <div class="bg-white dark:bg-ink p-5">
           <div class="flex items-center justify-between mb-3">
             <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Pendapatan</p>
             <DollarSign class="w-4 h-4 text-emerald-500" />
@@ -92,7 +92,7 @@ const statusColor: Record<string, string> = {
           <p class="text-2xl font-bold text-gray-900 dark:text-white truncate">{{ formatIDR(summary?.totalRevenue ?? 0) }}</p>
           <p class="font-mono text-[10px] text-gray-400 mt-1">dari {{ summary?.totalSales ?? 0 }} transaksi</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] p-5">
+        <div class="bg-white dark:bg-ink p-5">
           <div class="flex items-center justify-between mb-3">
             <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Penjualan</p>
             <ShoppingCart class="w-4 h-4 text-indigo-500" />
@@ -100,7 +100,7 @@ const statusColor: Record<string, string> = {
           <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ (summary?.totalSales ?? 0).toLocaleString('id-ID') }}</p>
           <p class="font-mono text-[10px] text-gray-400 mt-1">{{ summary?.publishedProducts ?? 0 }} produk aktif</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] p-5">
+        <div class="bg-white dark:bg-ink p-5">
           <div class="flex items-center justify-between mb-3">
             <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Total Dilihat</p>
             <Eye class="w-4 h-4 text-violet-500" />
@@ -108,7 +108,7 @@ const statusColor: Record<string, string> = {
           <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ (summary?.totalViews ?? 0).toLocaleString('id-ID') }}</p>
           <p class="font-mono text-[10px] text-gray-400 mt-1">di {{ summary?.totalProducts ?? 0 }} produk</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] p-5">
+        <div class="bg-white dark:bg-ink p-5">
           <div class="flex items-center justify-between mb-3">
             <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400">Rata-rata Rating</p>
             <Star class="w-4 h-4 text-amber-500" />

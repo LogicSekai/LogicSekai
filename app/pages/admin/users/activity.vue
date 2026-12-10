@@ -20,7 +20,7 @@
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-start justify-between mb-3">
           <div class="w-8 h-8 bg-violet-50 dark:bg-violet-500/10 flex items-center justify-center">
             <Users class="w-4 h-4 text-violet-500" />
@@ -30,7 +30,7 @@
         <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mt-1">Total Pengguna</p>
         <p v-if="!statsLoading && stats.users.today > 0" class="font-mono text-[9px] uppercase tracking-widest text-emerald-500 mt-1">+{{ stats.users.today }} hari ini</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-start justify-between mb-3">
           <div class="w-8 h-8 bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center">
             <ShoppingBag class="w-4 h-4 text-indigo-500" />
@@ -40,7 +40,7 @@
         <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mt-1">Total Transaksi</p>
         <p v-if="!statsLoading && stats.transactions.today > 0" class="font-mono text-[9px] uppercase tracking-widest text-emerald-500 mt-1">+{{ stats.transactions.today }} hari ini</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-start justify-between mb-3">
           <div class="w-8 h-8 bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center">
             <CloudDownload class="w-4 h-4 text-sky-500" />
@@ -50,7 +50,7 @@
         <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mt-1">Total Download</p>
         <p v-if="!statsLoading && stats.downloads.today > 0" class="font-mono text-[9px] uppercase tracking-widest text-emerald-500 mt-1">+{{ stats.downloads.today }} hari ini</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] p-5">
+      <div class="bg-white dark:bg-ink p-5">
         <div class="flex items-start justify-between mb-3">
           <div class="w-8 h-8 bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center">
             <Star class="w-4 h-4 text-amber-500" />
@@ -71,7 +71,7 @@
         class="flex items-center gap-1.5 px-3 py-1.5 border font-mono text-[10px] uppercase tracking-widest transition-colors"
         :class="filterType === t.value
           ? `${t.activeBg} ${t.activeText} ${t.activeBorder}`
-          : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-white/30 bg-white dark:bg-[#030308]'"
+          : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-white/30 bg-white dark:bg-ink'"
       >
         <component :is="t.icon" class="w-3 h-3" />
         {{ t.label }}
@@ -87,12 +87,12 @@
         @input="debouncedSearch"
         type="text"
         placeholder="Cari nama atau username..."
-        class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-violet-400 dark:focus:border-violet-500/60 transition-colors"
+        class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-violet-400 dark:focus:border-violet-500/60 transition-colors"
       />
     </div>
 
     <!-- Activity Feed -->
-    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
 
       <!-- Loading -->
       <div v-if="loading" class="py-20 flex items-center justify-center gap-3 text-gray-400">

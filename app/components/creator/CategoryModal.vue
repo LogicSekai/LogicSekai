@@ -2,7 +2,7 @@
     <Teleport to="body">
         <div v-if="open" class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" @click="$emit('close')"></div>
-            <div class="relative z-10 w-full max-w-lg bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/10 shadow-2xl">
+            <div class="relative z-10 w-full max-w-lg bg-white dark:bg-ink border border-gray-100 dark:border-white/10 shadow-2xl">
                 <!-- Header -->
                 <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600">
@@ -24,7 +24,7 @@
                         </label>
                         <input v-model="form.name" type="text" required
                             placeholder="Nama kategori..."
-                            class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors placeholder-gray-300 dark:placeholder-white/20" />
+                            class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors placeholder-gray-300 dark:placeholder-white/20" />
                     </div>
 
                     <!-- Description -->
@@ -34,7 +34,7 @@
                         </label>
                         <textarea v-model="form.description" rows="3"
                             placeholder="Deskripsi kategori..."
-                            class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
+                            class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors resize-none placeholder-gray-300 dark:placeholder-white/20">
                         </textarea>
                     </div>
 
@@ -48,7 +48,7 @@
                                 class="w-10 h-10 cursor-pointer border border-gray-200 dark:border-white/10 bg-transparent p-0.5" />
                             <input v-model="form.color" type="text"
                                 placeholder="#6366f1"
-                                class="flex-1 px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm font-mono focus:outline-none focus:border-indigo-500 transition-colors" />
+                                class="flex-1 px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm font-mono focus:outline-none focus:border-indigo-500 transition-colors" />
                         </div>
                     </div>
 
@@ -59,7 +59,7 @@
                         </label>
                         <input v-model.number="form.sortOrder" type="number" min="0"
                             placeholder="0"
-                            class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors" />
+                            class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-sm focus:outline-none focus:border-indigo-500 transition-colors" />
                     </div>
 
                     <!-- Active -->

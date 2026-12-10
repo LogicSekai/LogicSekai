@@ -240,7 +240,7 @@ async function sendReply() {
           <div>
             <label class="block font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-2">Kategori</label>
             <select v-model="form.category"
-              class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500">
+              class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500">
               <option value="general">Umum</option>
               <option value="payment">Pembayaran</option>
               <option value="product">Produk</option>
@@ -252,7 +252,7 @@ async function sendReply() {
           <div>
             <label class="block font-mono text-[10px] uppercase tracking-widest text-gray-500 mb-2">Prioritas</label>
             <select v-model="form.priority"
-              class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500">
+              class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500">
               <option value="low">Rendah</option>
               <option value="medium">Sedang</option>
               <option value="high">Tinggi</option>

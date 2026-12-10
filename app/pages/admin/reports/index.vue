@@ -15,7 +15,7 @@
       <div
         v-for="stat in statsCards"
         :key="stat.label"
-        class="bg-white dark:bg-[#030308] p-5 transition-colors"
+        class="bg-white dark:bg-ink p-5 transition-colors"
         :class="[
           stat.filter !== null ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2' : '',
           stat.filter !== null && filterStatus === stat.filter ? 'ring-1 ring-red-500 ring-inset' : ''
@@ -43,7 +43,7 @@
       <select
         v-model="filterStatus"
         @change="() => { pagination.page = 1; fetchReports() }"
-        class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
+        class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
       >
         <option value="">Semua Status</option>
         <option value="pending">Pending</option>
@@ -54,7 +54,7 @@
       <select
         v-model="filterReason"
         @change="() => { pagination.page = 1; fetchReports() }"
-        class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
+        class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
       >
         <option value="">Semua Alasan</option>
         <option value="copyright">Pelanggaran Hak Cipta</option>
@@ -86,7 +86,7 @@
     </div>
 
     <!-- Table -->
-    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
 
       <!-- Loading -->
       <div v-if="loading" class="py-20 flex items-center justify-center gap-3 text-gray-400">
@@ -206,7 +206,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           @click.self="closeReviewModal"
         >
-          <div class="w-full max-w-lg bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+          <div class="w-full max-w-lg bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6 flex items-center gap-3">
               <div class="w-8 h-8 bg-red-50 dark:bg-red-500/10 flex items-center justify-center">
                 <Flag class="w-4 h-4 text-red-500" />
@@ -258,7 +258,7 @@
                 <label class="block font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-1.5">Update Status Laporan</label>
                 <select
                   v-model="reviewForm.status"
-                  class="w-full px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
+                  class="w-full px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-400 dark:focus:border-red-500/60 transition-colors"
                 >
                   <option value="pending">Pending</option>
                   <option value="reviewed">Sedang Ditinjau</option>

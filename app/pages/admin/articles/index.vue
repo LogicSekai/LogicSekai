@@ -22,7 +22,7 @@
       <div
         v-for="stat in statsCards"
         :key="stat.label"
-        class="bg-white dark:bg-[#030308] p-5 transition-colors"
+        class="bg-white dark:bg-ink p-5 transition-colors"
         :class="[
           stat.filter !== null ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.02]' : '',
           stat.filter !== null && filterStatus === stat.filter ? 'ring-1 ring-indigo-500 ring-inset' : ''
@@ -54,13 +54,13 @@
           @input="debouncedSearch"
           type="text"
           placeholder="Cari judul atau slug..."
-          class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+          class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
         />
       </div>
       <select
         v-model="filterCategory"
         @change="() => { pagination.page = 1; fetchArticles() }"
-        class="px-3 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
+        class="px-3 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors"
       >
         <option value="">Semua Kategori</option>
         <option v-for="cat in categories" :key="cat.value" :value="cat.value">{{ cat.label }}</option>
@@ -80,7 +80,7 @@
     </div>
 
     <!-- Table -->
-    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-[#030308]">
+    <div class="border border-gray-100 dark:border-white/6 bg-white dark:bg-ink">
 
       <!-- Loading -->
       <div v-if="loading" class="py-16 text-center">
@@ -244,7 +244,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           @click.self="deleteTarget = null"
         >
-          <div class="w-full max-w-sm bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl p-6">
+          <div class="w-full max-w-sm bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl p-6">
             <div class="flex items-start gap-3 mb-4">
               <div class="w-8 h-8 flex items-center justify-center bg-red-50 dark:bg-red-500/10 flex-shrink-0">
                 <AlertCircleIcon class="w-4 h-4 text-red-500" />

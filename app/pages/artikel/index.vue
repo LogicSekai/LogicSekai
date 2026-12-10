@@ -1,10 +1,10 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="min-h-screen bg-white dark:bg-ink">
 
     <!-- Page Header -->
     <div class="border-b border-gray-100 dark:border-white/6">
       <div class="container mx-auto px-6 lg:px-10 py-12 lg:py-16">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 mb-4">// BACA & PELAJARI</p>
+        <p class="text-xs text-indigo-600 mb-4">Baca & pelajari</p>
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <h1 class="text-4xl lg:text-5xl font-black uppercase tracking-tight text-gray-900 dark:text-white leading-none">
             ARTIKEL &<br class="hidden lg:block" />
@@ -40,7 +40,7 @@
             :key="cat.value"
             @click="selectCategory(cat.value)"
             :class="[
-              'font-mono text-xs tracking-[0.1em] uppercase px-4 py-2 border transition-colors',
+              'text-xs px-4 py-2 border transition-colors',
               activeCategory === cat.value
                 ? 'bg-indigo-600 border-indigo-600 text-white'
                 : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-indigo-400 dark:hover:border-indigo-500/60 hover:text-indigo-600 dark:hover:text-indigo-400'
@@ -57,7 +57,7 @@
 
       <!-- Search results info -->
       <div v-if="searchQuery" class="mb-6 flex items-center gap-3">
-        <p class="font-mono text-xs tracking-[0.15em] uppercase text-gray-400">
+        <p class="text-xs text-gray-500 dark:text-gray-400">
           {{ pagination.total }} HASIL UNTUK
         </p>
         <span class="font-mono text-xs text-gray-900 dark:text-white border border-gray-200 dark:border-white/10 px-2 py-0.5">"{{ searchQuery }}"</span>
@@ -65,16 +65,16 @@
 
       <!-- Section header -->
       <div v-if="!searchQuery" class="flex items-center gap-4 mb-8">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600">
+        <p class="text-xs text-indigo-600">
           {{ activeCategory ? categories.find(c => c.value === activeCategory)?.label : '// SEMUA ARTIKEL' }}
         </p>
         <div class="h-px bg-gray-100 dark:bg-white/6 flex-1"></div>
-        <p class="font-mono text-xs text-gray-400">{{ pagination.total }} ARTIKEL</p>
+        <p class="font-mono text-xs text-gray-500 dark:text-gray-400">{{ pagination.total }} ARTIKEL</p>
       </div>
 
       <!-- Loading State -->
       <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-        <div v-for="i in 6" :key="i" class="bg-white dark:bg-[#030308] p-5 animate-pulse">
+        <div v-for="i in 6" :key="i" class="bg-white dark:bg-ink p-5 animate-pulse">
           <div class="bg-gray-100 dark:bg-white/6 aspect-video w-full mb-4"></div>
           <div class="h-3 bg-gray-100 dark:bg-white/6 w-1/4 mb-3"></div>
           <div class="h-4 bg-gray-100 dark:bg-white/6 w-3/4 mb-2"></div>
@@ -90,7 +90,7 @@
             v-for="article in articles"
             :key="article.id"
             :to="`/artikel/${article.slug}`"
-            class="bg-white dark:bg-[#030308] p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
+            class="bg-white dark:bg-ink p-5 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors group"
           >
             <!-- Cover Image -->
             <div class="aspect-video w-full mb-4 overflow-hidden bg-gray-100 dark:bg-white/6">
@@ -107,10 +107,10 @@
 
             <!-- Category Badge -->
             <div class="flex items-center gap-3 mb-3">
-              <span class="font-mono text-xs tracking-[0.15em] uppercase text-indigo-600">
+              <span class="text-xs text-indigo-600">
                 {{ categoryLabel(article.category) }}
               </span>
-              <span class="font-mono text-xs text-gray-400">
+              <span class="font-mono text-xs text-gray-500 dark:text-gray-400">
                 {{ formatDate(article.publishedAt) }}
               </span>
             </div>
@@ -130,7 +130,7 @@
               <span
                 v-for="tag in article.tags.slice(0, 3)"
                 :key="tag"
-                class="font-mono text-xs px-2 py-0.5 bg-gray-100 dark:bg-white/6 text-gray-500 dark:text-gray-400"
+                class="font-mono text-xs px-2 py-0.5 bg-gray-100 dark:bg-white/6 text-gray-500 dark:text-gray-500 dark:text-gray-400"
               >
                 #{{ tag }}
               </span>
@@ -148,7 +148,7 @@
                   />
                   <Icon v-else name="heroicons:user" class="w-4 h-4 m-1 text-gray-400" />
                 </div>
-                <span class="font-mono text-xs text-gray-500 dark:text-gray-400 truncate max-w-[120px]">
+                <span class="font-mono text-xs text-gray-500 dark:text-gray-500 dark:text-gray-400 truncate max-w-[120px]">
                   {{ article.author?.name || 'Logic Sekai' }}
                 </span>
               </div>
@@ -162,7 +162,7 @@
 
         <!-- Pagination -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p class="font-mono text-xs text-gray-400">
+          <p class="font-mono text-xs text-gray-500 dark:text-gray-400">
             {{ (pagination.page - 1) * pagination.limit + 1 }}–{{ Math.min(pagination.page * pagination.limit, pagination.total) }} dari {{ pagination.total }} artikel
           </p>
           <nav class="flex items-center gap-1">
@@ -185,7 +185,7 @@
                     : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-white/30 hover:text-gray-900 dark:hover:text-white'
                 ]"
               >{{ page }}</button>
-              <span v-else class="w-9 h-9 flex items-center justify-center font-mono text-xs text-gray-400">…</span>
+              <span v-else class="w-9 h-9 flex items-center justify-center font-mono text-xs text-gray-500 dark:text-gray-400">…</span>
             </template>
 
             <button
@@ -202,11 +202,11 @@
       <!-- Empty State -->
       <div v-else class="py-24 text-center">
         <Icon name="heroicons:document-text" class="w-12 h-12 text-gray-200 dark:text-white/10 mx-auto mb-4" />
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-gray-400 mb-2">TIDAK ADA ARTIKEL</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">Tidak ada artikel</p>
         <p class="text-sm text-gray-400">
           {{ searchQuery ? `Tidak ada hasil untuk "${searchQuery}"` : 'Belum ada artikel yang dipublikasikan.' }}
         </p>
-        <button v-if="searchQuery || activeCategory" @click="resetFilters" class="mt-4 font-mono text-xs tracking-[0.1em] uppercase text-indigo-600 hover:underline">
+        <button v-if="searchQuery || activeCategory" @click="resetFilters" class="mt-4 text-xs text-indigo-600 hover:underline">
           Reset Filter
         </button>
       </div>

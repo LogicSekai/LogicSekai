@@ -180,23 +180,23 @@ async function updateStatus(status: string) {
 
     <!-- Stats -->
     <div v-if="stats" class="grid grid-cols-2 sm:grid-cols-5 gap-px border border-gray-100 dark:border-white/6 bg-gray-100 dark:bg-white/6">
-      <div class="bg-white dark:bg-[#030308] px-5 py-4">
+      <div class="bg-white dark:bg-ink px-5 py-4">
         <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-0.5">Total</p>
         <p class="text-xl font-bold text-gray-900 dark:text-white">{{ stats.total }}</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] px-5 py-4">
+      <div class="bg-white dark:bg-ink px-5 py-4">
         <p class="font-mono text-[10px] uppercase tracking-widest text-blue-500 mb-0.5">Terbuka</p>
         <p class="text-xl font-bold text-blue-600">{{ stats.open }}</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] px-5 py-4">
+      <div class="bg-white dark:bg-ink px-5 py-4">
         <p class="font-mono text-[10px] uppercase tracking-widest text-amber-500 mb-0.5">Diproses</p>
         <p class="text-xl font-bold text-amber-600">{{ stats.in_progress }}</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] px-5 py-4">
+      <div class="bg-white dark:bg-ink px-5 py-4">
         <p class="font-mono text-[10px] uppercase tracking-widest text-emerald-500 mb-0.5">Selesai</p>
         <p class="text-xl font-bold text-emerald-600">{{ stats.resolved }}</p>
       </div>
-      <div class="bg-white dark:bg-[#030308] px-5 py-4">
+      <div class="bg-white dark:bg-ink px-5 py-4">
         <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-0.5">Ditutup</p>
         <p class="text-xl font-bold text-gray-500">{{ stats.closed }}</p>
       </div>
@@ -222,7 +222,7 @@ async function updateStatus(status: string) {
             </div>
             <div class="flex gap-2">
               <select v-model="statusFilter"
-                class="flex-1 px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
+                class="flex-1 px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
                 <option value="all">Semua Status</option>
                 <option value="open">Terbuka</option>
                 <option value="in_progress">Diproses</option>
@@ -230,7 +230,7 @@ async function updateStatus(status: string) {
                 <option value="closed">Ditutup</option>
               </select>
               <select v-model="priorityFilter"
-                class="flex-1 px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
+                class="flex-1 px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
                 <option value="all">Semua Prioritas</option>
                 <option value="urgent">Urgent</option>
                 <option value="high">Tinggi</option>

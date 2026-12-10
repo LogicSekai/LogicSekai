@@ -1,5 +1,5 @@
 ﻿<template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
         <ProductLoading v-if="loading" />
 
         <div v-else-if="product">
@@ -147,7 +147,7 @@
                                 <div
                                     v-for="(feature, index) in product.features"
                                     :key="index"
-                                    class="flex items-start gap-3 p-4 bg-white dark:bg-[#030308] hover:bg-gray-50 dark:hover:bg-white/2 transition-colors group"
+                                    class="flex items-start gap-3 p-4 bg-white dark:bg-ink hover:bg-gray-50 dark:hover:bg-white/2 transition-colors group"
                                 >
                                     <span class="font-mono text-xs text-indigo-600 dark:text-indigo-400 mt-0.5 shrink-0">✓</span>
                                     <span class="text-sm text-gray-600 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{{ feature }}</span>
@@ -500,7 +500,7 @@
                     class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
                     @click.self="showPurchaseConsent = false"
                 >
-                    <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+                    <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
                         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6 flex items-center gap-3">
                             <div class="w-8 h-8 bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center">
                                 <Lock class="w-4 h-4 text-indigo-500" />
@@ -568,7 +568,7 @@
                     class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
                     @click.self="closeReportModal"
                 >
-                    <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+                    <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
                         <div class="px-6 py-4 border-b border-gray-100 dark:border-white/6 flex items-center gap-3">
                             <div class="w-8 h-8 bg-red-50 dark:bg-red-500/10 flex items-center justify-center">
                                 <Flag class="w-4 h-4 text-red-500" />

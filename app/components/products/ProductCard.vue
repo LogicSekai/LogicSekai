@@ -1,5 +1,5 @@
 ﻿<template>
-  <div class="group bg-white dark:bg-[#030308] hover:bg-gray-50 dark:hover:bg-white/2 transition-colors">
+  <div class="group bg-white dark:bg-ink hover:bg-gray-50 dark:hover:bg-white/2 transition-colors">
     <NuxtLink :to="`/products/${product.creator.username}/${product.slug}`" class="block p-5">
 
       <!-- Thumbnail -->

@@ -190,7 +190,7 @@ async function copyBlock() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- PAGE HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">
@@ -306,7 +306,7 @@ async function copyBlock() {
                                 v-for="preset in PRESETS"
                                 :key="preset.hex"
                                 @click="applyPreset(p, preset.hex)"
-                                class="w-5 h-5 shrink-0 transition-transform hover:scale-125 ring-offset-1 dark:ring-offset-[#030308]"
+                                class="w-5 h-5 shrink-0 transition-transform hover:scale-125 ring-offset-1 dark:ring-offset-ink"
                                 :class="p.hex === preset.hex ? 'ring-2 ring-gray-400 dark:ring-white/40 scale-110' : ''"
                                 :style="{ backgroundColor: preset.hex }"
                                 :title="preset.label"

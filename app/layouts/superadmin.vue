@@ -1,8 +1,8 @@
 <template>
-    <div class="min-h-screen bg-gray-50 dark:bg-[#030308] transition-colors">
+    <div class="min-h-screen bg-gray-50 dark:bg-ink transition-colors">
         <!-- Sidebar -->
         <div
-            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#030308] border-r border-gray-100 dark:border-white/6 transform transition-all duration-300 ease-in-out flex flex-col"
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-ink border-r border-gray-100 dark:border-white/6 transform transition-all duration-300 ease-in-out flex flex-col"
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
         >
             <!-- Logo -->
@@ -77,7 +77,7 @@
         <!-- Main content -->
         <div class="lg:ml-64">
             <!-- Topbar -->
-            <header class="bg-white dark:bg-[#030308] border-b border-gray-100 dark:border-white/6 sticky top-0 z-40">
+            <header class="bg-white dark:bg-ink border-b border-gray-100 dark:border-white/6 sticky top-0 z-40">
                 <div class="flex items-center justify-between h-14 px-5">
                     <!-- Mobile hamburger -->
                     <button

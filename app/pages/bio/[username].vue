@@ -106,7 +106,7 @@ const joinYear = computed(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="min-h-screen bg-white dark:bg-ink">
 
     <!-- Loading -->
     <div v-if="pending" class="flex items-center justify-center min-h-[60vh]">
@@ -269,7 +269,7 @@ const joinYear = computed(() => {
             v-for="product in products"
             :key="product.id"
             :to="`/products/${creator.username}/${product.slug}`"
-            class="group bg-white dark:bg-[#030308] hover:bg-gray-50 dark:hover:bg-white/2 transition-colors block p-5"
+            class="group bg-white dark:bg-ink hover:bg-gray-50 dark:hover:bg-white/2 transition-colors block p-5"
           >
             <!-- Thumbnail -->
             <div class="relative aspect-video overflow-hidden bg-gray-100 dark:bg-white/4 mb-4">

@@ -37,14 +37,14 @@
     </div>
     <div class="px-6 py-5 space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
       <p>
-        Omo Ecosystem (OmoAuto, OmoWeb, OmoVibe, OmoZ) adalah <strong class="text-gray-900 dark:text-white">proyek komunitas independen</strong>
+        Omo Ecosystem (OmoRide, OmoVibe, OmoAuto, OmoWeb, OmoZ) adalah <strong class="text-gray-900 dark:text-white">proyek independen</strong>
         yang dikembangkan oleh Logic Sekai. Aplikasi-aplikasi ini <strong class="text-gray-900 dark:text-white">bukan produk resmi</strong> dan
         <strong class="text-gray-900 dark:text-white">tidak berafiliasi, tidak didukung, dan tidak disponsori oleh OMOWAY</strong>,
         produsen kendaraan mana pun, Google LLC, maupun Android Auto.
       </p>
       <p>
         Nama "Omo", ikon, dan ilustrasi di halaman ini dibuat oleh Logic Sekai untuk ekosistem aplikasi ini saja.
-        OMOWAY, Android, Android Auto, YouTube, dan merek lain yang disebut adalah milik pemiliknya masing-masing dan
+        OMOWAY, Android, Android Auto, Google Play, YouTube, dan merek lain yang disebut adalah milik pemiliknya masing-masing dan
         disebut hanya untuk menjelaskan kompatibilitas. Lisensi aplikasi Omo tidak memberi hak apa pun atas merek,
         firmware, atau perangkat OMOWAY maupun Google.
       </p>

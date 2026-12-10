@@ -22,7 +22,7 @@
         <div class="flex-1 min-w-0 space-y-4">
 
           <!-- Title -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
               Judul <span class="text-red-500">*</span>
             </label>
@@ -39,7 +39,7 @@
           </div>
 
           <!-- Excerpt -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
               Deskripsi Singkat
             </label>
@@ -52,7 +52,7 @@
           </div>
 
           <!-- TipTap Editor -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 overflow-hidden">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 overflow-hidden">
             <div class="px-5 py-3 border-b border-gray-100 dark:border-white/6 flex items-center justify-between">
               <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400">
                 Konten <span class="text-red-500">*</span>
@@ -80,7 +80,7 @@
         <div class="lg:w-72 space-y-4">
 
           <!-- Publish actions -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-4">Publikasi</p>
             <div class="space-y-2">
               <button
@@ -105,7 +105,7 @@
           </div>
 
           <!-- Category -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Kategori</label>
             <div class="space-y-1.5">
               <label
@@ -138,7 +138,7 @@
           </div>
 
           <!-- Cover Image -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <div class="flex items-center justify-between mb-3">
               <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400">Gambar Cover</label>
               <span class="font-mono text-[10px] text-gray-400">JPG, PNG, WEBP · Maks 5MB</span>
@@ -205,7 +205,7 @@
           </div>
 
           <!-- Tags -->
-          <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+          <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
             <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Tags</label>
             <input
               v-model="tagsInput"

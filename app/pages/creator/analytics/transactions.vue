@@ -139,15 +139,15 @@ function exportCSV() {
     <template v-else>
       <!-- Summary -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-px border border-gray-100 dark:border-white/6 bg-gray-100 dark:bg-white/6">
-        <div class="bg-white dark:bg-[#030308] px-6 py-4">
+        <div class="bg-white dark:bg-ink px-6 py-4">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-1">Total Transaksi</p>
           <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ data?.total ?? 0 }}</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] px-6 py-4">
+        <div class="bg-white dark:bg-ink px-6 py-4">
           <p class="font-mono text-[10px] uppercase tracking-widest text-emerald-500 mb-1">Total Pendapatan</p>
           <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ formatIDR(data?.totalRevenue ?? 0) }}</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] px-6 py-4">
+        <div class="bg-white dark:bg-ink px-6 py-4">
           <p class="font-mono text-[10px] uppercase tracking-widest text-gray-400 mb-1">Ditampilkan</p>
           <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ filtered.length }}
             <span class="text-base font-normal text-gray-400">({{ formatIDR(filteredRevenue) }})</span>
@@ -163,7 +163,7 @@ function exportCSV() {
             class="w-full pl-9 pr-3 py-2 bg-transparent border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 transition-colors" />
         </div>
         <select v-model="methodFilter"
-          class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
+          class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest">
           <option value="all">Semua Metode</option>
           <option v-for="m in paymentMethods" :key="m" :value="m">{{ m }}</option>
         </select>

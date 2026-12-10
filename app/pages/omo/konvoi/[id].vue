@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 sm:px-6 lg:px-10 py-6 max-w-7xl">
     <nav class="font-mono text-[10px] uppercase tracking-[0.15em] text-gray-400 flex items-center gap-2 mb-4" aria-label="Breadcrumb">
-      <NuxtLink to="/omo/konvoi" class="hover:text-[#EC6436] transition-colors">Konvoi OmoRide</NuxtLink>
+      <NuxtLink to="/omo/konvoi" class="hover:text-brand-500 transition-colors">Konvoi OmoRide</NuxtLink>
       <ChevronRight class="w-3 h-3" />
       <span class="text-gray-900 dark:text-white truncate">{{ convoy?.name ?? '…' }}</span>
     </nav>
@@ -18,7 +18,7 @@
               <span class="w-2 h-2 rounded-full" :class="statusInfo.dot" />{{ statusInfo.label }}
             </span>
             <span>{{ onlineCount }} online · {{ dbMembers.length }} anggota</span>
-            <span v-if="isLeader" class="font-mono uppercase tracking-wider text-[#EC6436]">Leader</span>
+            <span v-if="isLeader" class="font-mono uppercase tracking-wider text-brand-500">Leader</span>
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@
               <button
                 v-for="(meta, type) in REPORT_META"
                 :key="type"
-                class="flex flex-col items-center gap-1 py-2 border border-gray-200 dark:border-white/10 hover:border-[#FF7A4F] text-xs text-gray-700 dark:text-gray-200"
+                class="flex flex-col items-center gap-1 py-2 border border-gray-200 dark:border-white/10 hover:border-brand-400 text-xs text-gray-700 dark:text-gray-200"
                 @click="submitReport(type as ConvoyReportType)"
               >
                 <span class="text-xl">{{ meta.emoji }}</span>{{ meta.label }}
@@ -129,13 +129,13 @@
                 <button class="flex-1 min-w-0 text-left" :disabled="!m.pos" @click="m.pos && mapRef?.focus(m.pos.lat, m.pos.lng)">
                   <span class="block text-sm font-bold text-gray-900 dark:text-white truncate">
                     {{ m.name }}<span v-if="m.userId === live.you.value" class="font-normal text-gray-400"> (kamu)</span>
-                    <span v-if="m.role === 'leader'" class="ml-1 font-mono text-[9px] uppercase tracking-wider text-[#EC6436]">leader</span>
+                    <span v-if="m.role === 'leader'" class="ml-1 font-mono text-[9px] uppercase tracking-wider text-brand-500">leader</span>
                   </span>
                   <span class="block text-[11px] text-gray-500 truncate">{{ m.detail }}</span>
                 </button>
                 <span v-if="m.batt >= 0" class="font-mono text-[10px] shrink-0" :class="m.batt <= 20 ? 'text-red-500' : 'text-gray-400'">{{ m.batt }}%</span>
                 <div v-if="isLeader && m.userId !== live.you.value && m.role !== 'leader'" class="flex items-center gap-1 shrink-0">
-                  <button class="px-2 py-1 border border-gray-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 hover:border-[#FF7A4F] disabled:opacity-40" :disabled="busy" :title="`Jadikan ${m.name} leader`" @click="makeLeader(m.userId, m.name)">Leader</button>
+                  <button class="px-2 py-1 border border-gray-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 hover:border-brand-400 disabled:opacity-40" :disabled="busy" :title="`Jadikan ${m.name} leader`" @click="makeLeader(m.userId, m.name)">Leader</button>
                   <button class="px-2 py-1 border border-red-200 dark:border-red-500/30 text-[10px] font-bold uppercase tracking-wider text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 disabled:opacity-40" :disabled="busy" :title="`Keluarkan ${m.name}`" @click="kick(m.userId, m.name)">Keluarkan</button>
                 </div>
               </li>
@@ -151,7 +151,7 @@
                 v-for="r in liveReports"
                 :key="r.id"
                 class="px-4 py-2.5"
-                :class="{ 'bg-[#FF7A4F]/5': selectedReport === r.id }"
+                :class="{ 'bg-brand-400/5': selectedReport === r.id }"
               >
                 <div class="flex items-center gap-2">
                   <span class="text-lg">{{ REPORT_META[r.type]?.emoji ?? '⚠️' }}</span>
@@ -161,7 +161,7 @@
                   </button>
                 </div>
                 <div class="flex items-center gap-2 mt-1.5 pl-7">
-                  <button :class="[cls.vote, r.myVote === 'confirm' && 'border-[#FF7A4F] text-[#EC6436]']" :disabled="!canAct" @click="live.vote(r.id, 'confirm')">
+                  <button :class="[cls.vote, r.myVote === 'confirm' && 'border-brand-400 text-brand-500']" :disabled="!canAct" @click="live.vote(r.id, 'confirm')">
                     Masih ada · {{ r.confirms }}
                   </button>
                   <button :class="[cls.vote, r.myVote === 'clear' && 'border-emerald-500 text-emerald-600']" :disabled="!canAct" @click="live.vote(r.id, 'clear')">
@@ -224,11 +224,11 @@ let memberRefresh: ReturnType<typeof setInterval> | null = null
 useHead(() => ({ title: `${convoy.value?.name ?? 'Konvoi'} — OmoRide`, meta: [{ name: 'robots', content: 'noindex' }] }))
 
 const cls = {
-  input: 'w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white outline-none focus:border-[#FF7A4F]',
-  primary: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#FF7A4F] hover:bg-[#EC6436] disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-colors',
+  input: 'w-full px-3 py-2 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white outline-none focus:border-brand-400',
+  primary: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider transition-colors',
   ghost: 'inline-flex items-center justify-center gap-2 px-3 py-2.5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:border-gray-900 dark:hover:border-white font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-40',
   danger: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-red-300 dark:border-red-500/40 text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50',
-  code: 'inline-flex items-center gap-2 px-3 py-2 border border-[#FF7A4F]/50 text-[#EC6436] hover:bg-[#FF7A4F]/5 transition-colors',
+  code: 'inline-flex items-center gap-2 px-3 py-2 border border-brand-400/50 text-brand-500 hover:bg-brand-400/5 transition-colors',
   card: 'border border-gray-200 dark:border-white/10 block',
   cardTitle: 'px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-400 border-b border-gray-100 dark:border-white/6',
   vote: 'px-2 py-1 border border-gray-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-gray-500 disabled:opacity-40',

@@ -19,7 +19,7 @@
 
         <!-- Stats -->
         <div class="grid grid-cols-3 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-            <div v-for="s in stats" :key="s.label" class="bg-white dark:bg-[#030308] p-5">
+            <div v-for="s in stats" :key="s.label" class="bg-white dark:bg-ink p-5">
                 <p class="text-2xl font-black text-gray-900 dark:text-white">{{ s.value }}</p>
                 <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mt-1">{{ s.label }}</p>
             </div>
@@ -41,7 +41,7 @@
 
         <!-- Loading -->
         <div v-if="pending" class="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-            <div v-for="i in 8" :key="i" class="bg-white dark:bg-[#030308] aspect-video animate-pulse" />
+            <div v-for="i in 8" :key="i" class="bg-white dark:bg-ink aspect-video animate-pulse" />
         </div>
 
         <!-- Empty -->
@@ -54,7 +54,7 @@
         <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
             <div
                 v-for="item in filteredItems" :key="item.id"
-                class="group relative bg-white dark:bg-[#030308] overflow-hidden"
+                class="group relative bg-white dark:bg-ink overflow-hidden"
             >
                 <!-- Preview -->
                 <div class="aspect-video overflow-hidden bg-gray-50 dark:bg-white/3 relative">
@@ -120,7 +120,7 @@
         <Teleport to="body">
             <Transition enter-active-class="transition-opacity duration-200" enter-from-class="opacity-0" leave-active-class="transition-opacity duration-150" leave-to-class="opacity-0">
                 <div v-if="showModal" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" @click.self="showModal = false">
-                    <div class="bg-white dark:bg-[#0e0e18] border border-gray-200 dark:border-white/10 w-full max-w-xl flex flex-col max-h-[90vh]">
+                    <div class="bg-white dark:bg-ink-raised border border-gray-200 dark:border-white/10 w-full max-w-xl flex flex-col max-h-[90vh]">
                         <!-- Modal Header -->
                         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6 shrink-0">
                             <p class="font-mono text-xs uppercase tracking-[0.2em] text-gray-900 dark:text-white">
@@ -155,7 +155,7 @@
                                     v-model="form.title"
                                     type="text"
                                     placeholder="Judul item..."
-                                    class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
+                                    class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
                                 />
                             </div>
 
@@ -182,7 +182,7 @@
                                     v-model="form.url"
                                     type="text"
                                     :placeholder="form.type === 'video' ? 'https://youtube.com/watch?v=... atau /uploads/...' : '/uploads/gallery/...'"
-                                    class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
+                                    class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
                                 />
 
                                 <!-- Upload mode -->
@@ -266,7 +266,7 @@
                                     v-model="form.thumbnailUrl"
                                     type="text"
                                     placeholder="/uploads/gallery/thumbnail.jpg"
-                                    class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
+                                    class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
                                 />
 
                                 <!-- Upload mode -->
@@ -327,7 +327,7 @@
                                     v-model="form.description"
                                     rows="2"
                                     placeholder="Deskripsi singkat..."
-                                    class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 resize-none"
+                                    class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 resize-none"
                                 />
                             </div>
 
@@ -338,7 +338,7 @@
                                     <input
                                         v-model="form.displayDate"
                                         type="date"
-                                        class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 dark:[color-scheme:dark]"
+                                        class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 dark:[color-scheme:dark]"
                                     />
                                 </div>
                                 <div class="flex-1">
@@ -347,7 +347,7 @@
                                         v-model.number="form.sortOrder"
                                         type="number"
                                         min="0"
-                                        class="w-full px-4 py-2.5 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
+                                        class="w-full px-4 py-2.5 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60"
                                     />
                                 </div>
                                 <div class="pt-6">
@@ -391,7 +391,7 @@
         <Teleport to="body">
             <Transition enter-active-class="transition-opacity duration-200" enter-from-class="opacity-0" leave-active-class="transition-opacity duration-150" leave-to-class="opacity-0">
                 <div v-if="deleteTarget" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" @click.self="deleteTarget = null">
-                    <div class="bg-white dark:bg-[#0e0e18] border border-gray-200 dark:border-white/10 w-full max-w-sm p-6 space-y-4">
+                    <div class="bg-white dark:bg-ink-raised border border-gray-200 dark:border-white/10 w-full max-w-sm p-6 space-y-4">
                         <p class="font-mono text-xs uppercase tracking-[0.2em] text-red-500">// Hapus Item</p>
                         <p class="text-sm text-gray-600 dark:text-gray-400">
                             Hapus <strong class="text-gray-900 dark:text-white">{{ deleteTarget.title }}</strong>? Tindakan ini tidak dapat dibatalkan.

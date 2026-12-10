@@ -165,7 +165,7 @@ async function revoke(e: Ent) {
 
   <Teleport to="body">
     <div v-if="formOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" @click.self="formOpen = false">
-      <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+      <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
         <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-white/6">
           <p class="font-mono text-[10px] uppercase tracking-widest text-indigo-400">// BERI PAKET OMORIDE</p>
           <button @click="formOpen = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-white"><X class="w-5 h-5" /></button>

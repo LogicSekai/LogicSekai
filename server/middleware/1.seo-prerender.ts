@@ -481,7 +481,7 @@ ${prods.length ? `<h2>Produk</h2>\n${list(prods.map((x: any) => ({ path: `/produ
     page.body += `\n<section><h2>Tools lainnya</h2>\n${list(TOOL_PATHS.filter((p) => p !== pathname).map((p) => ({ path: p, title: PUBLIC_PAGES[p]!.title })))}</section>`
   }
   if (pathname.startsWith('/omo')) {
-    page.body += `\n<section><h2>Aplikasi Omo Ecosystem</h2>\n${list(['/omo/omoauto', '/omo/omoweb', '/omo/omoz'].filter((p) => p !== pathname).map((p) => ({ path: p, title: PUBLIC_PAGES[p]!.title, desc: PUBLIC_PAGES[p]!.desc })))}</section>`
+    page.body += `\n<section><h2>Aplikasi Omo Ecosystem</h2>\n${list(['/omo/omoride', '/omo/omovibe', '/omo/omoauto', '/omo/omoweb', '/omo/omoz'].filter((p) => p !== pathname).map((p) => ({ path: p, title: PUBLIC_PAGES[p]!.title, desc: PUBLIC_PAGES[p]!.desc })))}</section>`
   }
   if (pathname === '/') {
     page.jsonLd = [

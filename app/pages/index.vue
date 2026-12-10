@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
     
         <!-- [SECTION 1] Hero Section - The Hook -->
         <!-- Menangkap perhatian dengan value proposition yang kuat -->

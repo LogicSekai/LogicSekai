@@ -8,7 +8,7 @@
             ></div>
 
             <!-- Modal -->
-            <div class="relative bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="relative bg-white dark:bg-ink border border-gray-100 dark:border-white/6 shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
                 <!-- Header -->
                 <div class="flex items-start justify-between px-6 py-4 border-b border-gray-100 dark:border-white/6">
                     <div>
@@ -358,11 +358,11 @@ watch(() => props.open, (isOpen) => {
 
 <style>
 .vue-advanced-cropper__stencil {
-    border: 2px solid #4f46e5;
+    border: 2px solid var(--color-indigo-600);
 }
 
 .vue-advanced-cropper__handle {
-    background: #4f46e5;
+    background: var(--color-indigo-600);
     border: 2px solid white;
     border-radius: 0;
 }

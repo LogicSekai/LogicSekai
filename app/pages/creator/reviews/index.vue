@@ -119,11 +119,11 @@ const ratingBarWidth = (count: number) => {
     <template v-else>
       <!-- Stats row -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-px border border-gray-100 dark:border-white/6 bg-gray-100 dark:bg-white/6">
-        <div class="bg-white dark:bg-[#030308] px-6 py-5">
+        <div class="bg-white dark:bg-ink px-6 py-5">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-1">Total Ulasan</p>
           <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ stats?.total ?? 0 }}</p>
         </div>
-        <div class="bg-white dark:bg-[#030308] px-6 py-5">
+        <div class="bg-white dark:bg-ink px-6 py-5">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-500 mb-1">Rata-rata Rating</p>
           <div class="flex items-end gap-2">
             <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ stats?.avgRating ?? '—' }}</p>
@@ -137,7 +137,7 @@ const ratingBarWidth = (count: number) => {
             </div>
           </div>
         </div>
-        <div class="bg-white dark:bg-[#030308] px-6 py-5">
+        <div class="bg-white dark:bg-ink px-6 py-5">
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Distribusi Rating</p>
           <div class="space-y-1">
             <div
@@ -169,7 +169,7 @@ const ratingBarWidth = (count: number) => {
         </div>
         <select
           v-model="ratingFilter"
-          class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest"
+          class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest"
         >
           <option value="all">Semua Rating</option>
           <option :value="5">★★★★★ (5)</option>
@@ -180,7 +180,7 @@ const ratingBarWidth = (count: number) => {
         </select>
         <select
           v-model="sortOrder"
-          class="px-3 py-2 bg-white dark:bg-[#030308] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest"
+          class="px-3 py-2 bg-white dark:bg-ink border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white focus:outline-none focus:border-indigo-500 font-mono text-[10px] uppercase tracking-widest"
         >
           <option value="newest">Terbaru</option>
           <option value="oldest">Terlama</option>

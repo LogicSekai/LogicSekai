@@ -202,7 +202,7 @@ async function saveEdit() {
       <div
         v-for="tab in STATUS_TABS.slice(1)"
         :key="tab.key"
-        class="bg-white dark:bg-[#030308] p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
+        class="bg-white dark:bg-ink p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/2 transition-colors"
         :class="statusFilter === tab.key ? 'ring-1 ring-inset ring-indigo-500' : ''"
         @click="statusFilter = tab.key"
       >
@@ -403,7 +403,7 @@ async function saveEdit() {
         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
         @click.self="closeEdit"
       >
-        <div class="w-full max-w-md bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 shadow-2xl">
+        <div class="w-full max-w-md bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 shadow-2xl">
           <!-- Modal header -->
           <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-white/6">
             <div>

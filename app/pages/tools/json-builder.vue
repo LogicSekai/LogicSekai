@@ -156,7 +156,7 @@ const TYPE_BADGE: Record<FieldType, string> = {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- PAGE HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">
@@ -220,7 +220,7 @@ const TYPE_BADGE: Record<FieldType, string> = {
                                     v-for="t in TYPES"
                                     :key="t"
                                     :value="t"
-                                    class="bg-white dark:bg-[#0e0e18] text-gray-900 dark:text-white normal-case"
+                                    class="bg-white dark:bg-ink-raised text-gray-900 dark:text-white normal-case"
                                 >{{ t }}</option>
                             </select>
                             <!-- Remove -->

@@ -52,7 +52,7 @@ const webPaid = computed(() => {
     <!-- Kartu ringkasan -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
       <template v-if="pending && !data">
-        <div v-for="i in 5" :key="i" class="bg-white dark:bg-[#030308] p-4"><div class="h-14 bg-gray-100 dark:bg-white/6 animate-pulse" /></div>
+        <div v-for="i in 5" :key="i" class="bg-white dark:bg-ink p-4"><div class="h-14 bg-gray-100 dark:bg-white/6 animate-pulse" /></div>
       </template>
       <component
         :is="c.to ? resolveComponent('NuxtLink') : 'div'"
@@ -60,7 +60,7 @@ const webPaid = computed(() => {
         v-else
         :key="c.label"
         :to="c.to || undefined"
-        class="bg-white dark:bg-[#030308] p-4 transition-colors"
+        class="bg-white dark:bg-ink p-4 transition-colors"
         :class="c.to ? 'hover:bg-gray-50 dark:hover:bg-white/2 cursor-pointer' : ''"
       >
         <component :is="c.icon" class="w-4 h-4 mb-2 text-indigo-500 opacity-70" />

@@ -20,7 +20,7 @@
                 <!-- Main -->
                 <div class="flex-1 min-w-0 space-y-4">
                     <!-- Title -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
                             Judul Bab <span class="text-red-500">*</span>
                         </label>
@@ -33,7 +33,7 @@
                     </div>
 
                     <!-- Content Type -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Tipe Konten</label>
                         <div class="flex gap-3">
                             <label
@@ -54,7 +54,7 @@
                     </div>
 
                     <!-- Blog Editor -->
-                    <div v-if="form.contentType === 'blog'" class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 overflow-hidden">
+                    <div v-if="form.contentType === 'blog'" class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 overflow-hidden">
                         <div class="px-5 py-3 border-b border-gray-100 dark:border-white/6 flex items-center justify-between">
                             <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400">Konten Artikel</label>
                             <div class="flex items-center">
@@ -91,7 +91,7 @@
                     </div>
 
                     <!-- Video URL -->
-                    <div v-if="form.contentType !== 'blog'" class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div v-if="form.contentType !== 'blog'" class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">
                             {{ form.contentType === 'video_hls' ? 'URL HLS (.m3u8)' : 'URL Embed' }}
                             <span class="text-red-500">*</span>
@@ -116,7 +116,7 @@
                 <!-- Sidebar -->
                 <div class="lg:w-72 space-y-4">
                     <!-- Save / Status -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Status</p>
                         <select v-model="form.status" class="w-full bg-transparent border border-gray-200 dark:border-white/10 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors mb-4">
                             <option value="draft">Draft</option>
@@ -134,7 +134,7 @@
                     </div>
 
                     <!-- Book -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-3">Buku</label>
                         <div class="relative">
                             <div class="flex items-center border border-gray-200 dark:border-white/10 focus-within:border-indigo-400 dark:focus-within:border-indigo-500/60 transition-colors">
@@ -152,7 +152,7 @@
                             </div>
                             <div
                                 v-if="bookDropdownOpen"
-                                class="absolute z-20 w-full top-full mt-0.5 bg-white dark:bg-[#0d0d14] border border-gray-200 dark:border-white/10 max-h-52 overflow-y-auto shadow-lg"
+                                class="absolute z-20 w-full top-full mt-0.5 bg-white dark:bg-ink-panel border border-gray-200 dark:border-white/10 max-h-52 overflow-y-auto shadow-lg"
                             >
                                 <button
                                     v-for="book in filteredBooks"
@@ -172,13 +172,13 @@
                     </div>
 
                     <!-- Order -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <label class="block font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 mb-2">Urutan</label>
                         <input v-model.number="form.order" type="number" min="0" class="w-full px-3 py-2 bg-transparent border border-gray-200 dark:border-white/10 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-indigo-400 dark:focus:border-indigo-500/60 transition-colors" />
                     </div>
 
                     <!-- Stellar Only -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <div class="flex items-center justify-between">
                             <div>
                                 <p class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-700 dark:text-gray-300">Stellar Only</p>
@@ -195,7 +195,7 @@
                     </div>
 
                     <!-- Thumbnail -->
-                    <div class="bg-white dark:bg-[#030308] border border-gray-100 dark:border-white/6 p-5">
+                    <div class="bg-white dark:bg-ink border border-gray-100 dark:border-white/6 p-5">
                         <div class="flex items-center justify-between mb-3">
                             <label class="font-mono text-[10px] tracking-[0.15em] uppercase text-gray-400 block">Thumbnail Bab</label>
                             <span class="font-mono text-[9px] text-gray-400">1280×720px (16:9)</span>

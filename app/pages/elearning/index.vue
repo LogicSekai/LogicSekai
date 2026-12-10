@@ -1,9 +1,9 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
         <div class="max-w-6xl mx-auto px-4 py-16">
             <!-- Header -->
             <div class="mb-12">
-                <p class="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-indigo-500 dark:text-indigo-400 mb-3">
+                <p class="text-xs text-indigo-500 dark:text-indigo-400 mb-3">
                     Belajar · Berkembang
                 </p>
                 <h1 class="text-3xl lg:text-4xl font-black uppercase tracking-tight text-gray-900 dark:text-white mb-4">
@@ -54,7 +54,7 @@
                         <p v-if="book.description" class="text-sm text-gray-400 dark:text-gray-500 line-clamp-2 mb-3">
                             {{ book.description }}
                         </p>
-                        <p class="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-gray-400 dark:text-gray-600">
+                        <p class="text-xs text-gray-400 dark:text-gray-600">
                             {{ book.chapterCount }} Bab
                         </p>
                     </div>
@@ -64,7 +64,7 @@
             <!-- Empty -->
             <div v-else class="text-center py-24">
                 <BookOpen class="w-12 h-12 text-gray-200 dark:text-white/10 mx-auto mb-4" />
-                <p class="text-gray-400 dark:text-gray-600 font-mono text-sm uppercase tracking-widest">
+                <p class="text-gray-400 dark:text-gray-600 text-sm">
                     Belum ada buku tersedia
                 </p>
             </div>

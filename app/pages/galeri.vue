@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- HEADER -->
         <section class="border-b border-gray-100 dark:border-white/6">
@@ -52,7 +52,7 @@
 
             <!-- Loading -->
             <div v-if="pending" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-                <div v-for="i in 8" :key="i" class="bg-white dark:bg-[#030308] aspect-video animate-pulse" />
+                <div v-for="i in 8" :key="i" class="bg-white dark:bg-ink aspect-video animate-pulse" />
             </div>
 
             <!-- Empty -->
@@ -67,7 +67,7 @@
             <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
                 <div
                     v-for="item in filteredItems" :key="item.id"
-                    class="group relative bg-white dark:bg-[#030308] cursor-pointer overflow-hidden"
+                    class="group relative bg-white dark:bg-ink cursor-pointer overflow-hidden"
                     @click="openItem(item)"
                 >
                     <!-- Thumbnail / Preview -->

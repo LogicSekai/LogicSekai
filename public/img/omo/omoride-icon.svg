@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" role="img" aria-label="OmoRide">
+<path fill="#FF7A4F" d="M0,0h108v108h-108z"/>
+<g transform="translate(54 54) scale(.86) translate(-54 -54)">
+<path fill="#fff" fill-opacity=".3" d="M20,102 C25,82 35,67 50,59 L55,64 C44,71 39,82 42,102 Z"/>
+<path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M32.90,91.60L32.10,95.40M34.09,87.51L35.05,83.63M36.42,79.87L38.21,76.30M40.40,72.95L42.93,69.85M45.74,67.01L48.77,64.41"/>
+<path fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" transform="translate(64 44) rotate(45) scale(.8)" d="M0,-22 L16,19 L0,11 L-16,19 Z"/>
+</g>
+</svg>

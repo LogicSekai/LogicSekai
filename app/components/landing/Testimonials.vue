@@ -27,23 +27,23 @@ const testimonials = [
 ]
 
 const stats = [
-  { value: '4.9/5', label: 'RATING' },
-  { value: '500+', label: 'PENGGUNA' },
-  { value: '2K+', label: 'TRANSAKSI SUKSES' },
-  { value: '98%', label: 'KEPUASAN' },
+  { value: '4.9/5', label: 'Rating' },
+  { value: '500+', label: 'Pengguna' },
+  { value: '2K+', label: 'Transaksi sukses' },
+  { value: '98%', label: 'Kepuasan' },
 ]
 </script>
 
 <template>
-  <section class="bg-white dark:bg-[#030308] border-t border-gray-100 dark:border-white/[0.06]">
+  <section class="bg-white dark:bg-ink border-t border-gray-100 dark:border-white/[0.06]">
     <div class="container mx-auto px-6 lg:px-10">
 
       <!-- Section header -->
       <div class="py-16 lg:py-20 border-b border-gray-100 dark:border-white/[0.06]">
-        <span class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 dark:text-indigo-400">// KATA MEREKA</span>
+        <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Kata mereka</span>
         <div class="mt-5 flex flex-col lg:flex-row lg:items-end gap-6">
-          <h2 class="font-black uppercase tracking-tight leading-[0.9] text-gray-900 dark:text-white"
-            style="font-size: clamp(2.5rem, 6vw, 5rem)">
+          <h2 class="font-black uppercase tracking-tight leading-[0.9] min-w-0 [overflow-wrap:break-word] text-gray-900 dark:text-white"
+            style="font-size: clamp(2rem, 6vw, 5rem)">
             KREATOR<br />YANG SUKSES.
           </h2>
           <p class="lg:ml-auto lg:max-w-xs text-gray-500 dark:text-gray-400 text-sm leading-relaxed lg:pb-2">
@@ -61,7 +61,7 @@ const stats = [
           :class="{ 'border-l border-gray-100 dark:border-white/[0.06]': i > 0 }"
         >
           <div class="font-black text-3xl lg:text-4xl text-gray-900 dark:text-white">{{ stat.value }}</div>
-          <div class="mt-1 font-mono text-xs tracking-widest uppercase text-gray-400">{{ stat.label }}</div>
+          <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ stat.label }}</div>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ const stats = [
 
           <!-- Stars -->
           <div class="flex gap-0.5 mb-5">
-            <svg
+            <svg aria-hidden="true"
               v-for="s in 5"
               :key="s"
               class="w-3.5 h-3.5 text-amber-400"
@@ -93,18 +93,18 @@ const stats = [
           <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">"{{ t.text }}"</p>
 
           <!-- Metric badge -->
-          <span class="inline-block font-mono text-xs tracking-[0.15em] text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-3 py-1 mb-6">
+          <span class="inline-block text-xs text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-3 py-1 mb-6">
             {{ t.metric }}
           </span>
 
           <!-- Author -->
           <div class="flex items-center gap-3 pt-5 border-t border-gray-100 dark:border-white/[0.06]">
-            <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-xs font-black text-white flex-shrink-0">
+            <div class="w-9 h-9 bg-indigo-600 flex items-center justify-center text-xs font-black text-white flex-shrink-0">
               {{ t.initials }}
             </div>
             <div>
-              <div class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">{{ t.name }}</div>
-              <div class="text-xs text-gray-400 mt-0.5">{{ t.role }}</div>
+              <div class="text-sm font-bold text-gray-900 dark:text-white">{{ t.name }}</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ t.role }}</div>
             </div>
           </div>
         </div>
@@ -112,25 +112,25 @@ const stats = [
 
       <!-- Trust bar -->
       <div class="py-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
-        <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gray-400">
-          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+          <svg aria-hidden="true" class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
-          TRANSAKSI AMAN
+          Transaksi aman
         </div>
         <span class="text-gray-200 dark:text-white/[0.06]">✦</span>
-        <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gray-400">
-          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+          <svg aria-hidden="true" class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          SUPPORT 24/7
+          Support 24/7
         </div>
         <span class="text-gray-200 dark:text-white/[0.06]">✦</span>
-        <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gray-400">
-          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+          <svg aria-hidden="true" class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
-          500+ KREATOR AKTIF
+          500+ kreator aktif
         </div>
       </div>
 

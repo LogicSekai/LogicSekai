@@ -109,7 +109,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white dark:bg-[#030308]">
+    <div class="min-h-screen bg-white dark:bg-ink">
 
         <!-- Page Header -->
         <div class="border-b border-gray-100 dark:border-white/6">

@@ -3,7 +3,7 @@
     <!-- Breadcrumb -->
     <div class="container mx-auto px-6 lg:px-10 pt-6">
       <nav class="font-mono text-[10px] uppercase tracking-[0.15em] text-gray-400 flex items-center gap-2" aria-label="Breadcrumb">
-        <NuxtLink to="/omo" class="hover:text-[#EC6436] transition-colors">Omo Ecosystem</NuxtLink>
+        <NuxtLink to="/omo" class="hover:text-brand-500 transition-colors">Omo Ecosystem</NuxtLink>
         <ChevronRight class="w-3 h-3" />
         <span class="text-gray-900 dark:text-white">{{ app.name }}</span>
       </nav>
@@ -13,13 +13,13 @@
     <section class="container mx-auto px-6 lg:px-10 py-10 lg:py-14 grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
       <div>
         <div class="flex items-center gap-3 mb-5">
-          <img :src="app.iconSrc!" alt="Ikon OmoAuto" width="56" height="56" class="w-14 h-14 rounded-[16px] shadow-lg shadow-[#FF7A4F]/30">
+          <img :src="app.iconSrc!" alt="Ikon OmoAuto" width="56" height="56" class="w-14 h-14 rounded-[16px] shadow-lg shadow-brand-400/30">
           <span class="font-mono text-[9px] uppercase tracking-[0.15em] px-2 py-1 border" :class="omoStatusClass[status.key]">
             {{ status.label }}
           </span>
         </div>
         <h1 class="font-black text-4xl lg:text-5xl uppercase tracking-tight text-gray-900 dark:text-white">{{ app.name }}</h1>
-        <p class="text-base font-semibold text-[#EC6436] mt-2">{{ app.tagline }}, lewat Wi-Fi Direct</p>
+        <p class="text-base font-semibold text-brand-500 mt-2">{{ app.tagline }}, lewat Wi-Fi Direct</p>
         <p class="text-sm lg:text-base text-gray-500 dark:text-gray-400 mt-5 max-w-xl leading-relaxed">
           OmoAuto berperan sebagai <strong class="text-gray-900 dark:text-white">head unit Android Auto virtual</strong> di HP kamu.
           Tampilan Android Auto (navigasi, musik, telepon, dan aplikasi lain) diproses ulang ke 960&times;360 @ 60 fps
@@ -31,7 +31,7 @@
             :href="downloadUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-3 bg-[#FF7A4F] hover:bg-[#EC6436] text-white font-bold text-xs uppercase tracking-wider transition-colors"
+            class="inline-flex items-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs uppercase tracking-wider transition-colors"
           >
             <Download class="w-3.5 h-3.5" />
             <template v-if="rel.latest?.apkUrl">Unduh APK v{{ rel.latest.version }}</template>
@@ -73,20 +73,20 @@
 
       <!-- Mockup: HP (aplikasi OmoAuto) + layar motor -->
       <div class="relative" aria-hidden="true">
-        <div class="absolute inset-0 lg:-inset-8 bg-[#FF7A4F]/15 blur-3xl rounded-full" />
+        <div class="absolute inset-0 lg:-inset-8 bg-brand-400/15 blur-3xl rounded-full" />
         <div class="relative flex items-end gap-4 sm:gap-6 justify-center">
           <!-- HP -->
-          <div class="w-[44%] max-w-[230px] shrink-0 rounded-[28px] border-[6px] border-[#232A52] bg-white dark:bg-[#141832] shadow-2xl overflow-hidden">
+          <div class="w-[44%] max-w-[230px] shrink-0 rounded-[28px] border-[6px] border-[#232A52] bg-white dark:bg-omo-navy-900 shadow-2xl overflow-hidden">
             <div class="px-3 pt-3 pb-4 space-y-2.5 font-[Poppins,sans-serif]">
               <div class="flex items-center justify-between">
-                <span class="w-6 h-6 rounded-lg border border-[#EEF0F4] dark:border-[#323A6B] flex items-center justify-center">
-                  <span class="block w-3 h-[1.5px] bg-[#FF7A4F] shadow-[0_3px_0_#FF7A4F,0_-3px_0_#FF7A4F]" />
+                <span class="w-6 h-6 rounded-lg border border-[#EEF0F4] dark:border-omo-navy-600 flex items-center justify-center">
+                  <span class="block w-3 h-[1.5px] bg-brand-400 shadow-[0_3px_0_#FF7A4F,0_-3px_0_#FF7A4F]" />
                 </span>
-                <span class="text-[8px] font-semibold text-[#2E3560] dark:text-[#F1F3FF]">OmoAuto</span>
+                <span class="text-[8px] font-semibold text-[#2E3560] dark:text-omo-text">OmoAuto</span>
                 <span class="text-[6px] font-semibold px-1.5 py-0.5 rounded-full bg-[#2DBE60]/15 text-[#2DBE60]">LIVE</span>
               </div>
               <!-- Kartu motor -->
-              <div class="rounded-2xl bg-[#FF7A4F] p-2.5 flex items-center gap-2">
+              <div class="rounded-2xl bg-brand-400 p-2.5 flex items-center gap-2">
                 <div class="flex-1 min-w-0">
                   <p class="text-[6px] text-white/80">Motor tersambung</p>
                   <p class="text-[9px] font-bold text-white leading-tight">OMOWAY</p>
@@ -101,23 +101,23 @@
               </div>
               <!-- Tombol mulai -->
               <div class="flex items-center gap-2">
-                <span class="w-9 h-9 rounded-full bg-[#FF7A4F] shadow-lg shadow-[#FF7A4F]/40 flex items-center justify-center">
+                <span class="w-9 h-9 rounded-full bg-brand-400 shadow-lg shadow-brand-400/40 flex items-center justify-center">
                   <span class="block w-0 h-0 border-y-[5px] border-y-transparent border-l-[8px] border-l-white ml-0.5" />
                 </span>
                 <div>
-                  <p class="text-[8px] font-semibold text-[#2E3560] dark:text-[#F1F3FF]">Android Auto berjalan</p>
-                  <p class="text-[6px] text-[#8A90A6]">Kontrol · Diagnostik</p>
+                  <p class="text-[8px] font-semibold text-[#2E3560] dark:text-omo-text">Android Auto berjalan</p>
+                  <p class="text-[6px] text-omo-subtle">Kontrol · Diagnostik</p>
                 </div>
               </div>
               <!-- Widget -->
               <div class="grid grid-cols-2 gap-1.5">
                 <div class="rounded-xl bg-[#F6F7FA] dark:bg-[#262C55] p-1.5">
-                  <p class="text-[5.5px] text-[#8A90A6]">Skor koneksi</p>
+                  <p class="text-[5.5px] text-omo-subtle">Skor koneksi</p>
                   <p class="text-[10px] font-bold text-[#2DBE60]">Baik</p>
                 </div>
                 <div class="rounded-xl bg-[#F6F7FA] dark:bg-[#262C55] p-1.5">
-                  <p class="text-[5.5px] text-[#8A90A6]">Video</p>
-                  <p class="text-[10px] font-bold text-[#2E3560] dark:text-[#F1F3FF]">60 fps</p>
+                  <p class="text-[5.5px] text-omo-subtle">Video</p>
+                  <p class="text-[10px] font-bold text-[#2E3560] dark:text-omo-text">60 fps</p>
                 </div>
               </div>
             </div>
@@ -129,7 +129,7 @@
               <div class="aspect-[8/3] flex">
                 <div class="w-[12%] bg-[#151a2c] flex flex-col items-center justify-around py-1.5">
                   <span class="text-[6px] font-mono text-white/70">{{ clock }}</span>
-                  <Navigation class="w-2.5 h-2.5 text-[#6CCFF6]" />
+                  <Navigation class="w-2.5 h-2.5 text-omo-sky" />
                   <Music class="w-2.5 h-2.5 text-white/60" />
                   <Phone class="w-2.5 h-2.5 text-white/60" />
                 </div>
@@ -160,13 +160,13 @@
     <!-- Cara kerja -->
     <section class="border-y border-gray-100 dark:border-white/6 bg-gray-50/60 dark:bg-white/2">
       <div class="container mx-auto px-6 lg:px-10 py-12">
-        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] mb-2">// CARA KERJA</p>
+        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-500 mb-2">// CARA KERJA</p>
         <h2 class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white mb-8">Dari HP ke layar motor</h2>
         <ol class="grid md:grid-cols-3 gap-px bg-gray-200 dark:bg-white/6 border border-gray-200 dark:border-white/6">
-          <li v-for="(f, i) in flow" :key="f.title" class="bg-white dark:bg-[#030308] p-6">
+          <li v-for="(f, i) in flow" :key="f.title" class="bg-white dark:bg-ink p-6">
             <div class="flex items-center gap-3 mb-3">
-              <span class="w-7 h-7 bg-[#FF7A4F] text-white font-mono text-[11px] font-bold flex items-center justify-center">{{ i + 1 }}</span>
-              <component :is="f.icon" class="w-4 h-4 text-[#EC6436]" />
+              <span class="w-7 h-7 bg-brand-600 text-white font-mono text-[11px] font-bold flex items-center justify-center">{{ i + 1 }}</span>
+              <component :is="f.icon" class="w-4 h-4 text-brand-500" />
             </div>
             <h3 class="font-bold text-sm text-gray-900 dark:text-white">{{ f.title }}</h3>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">{{ f.desc }}</p>
@@ -177,12 +177,12 @@
 
     <!-- Fitur -->
     <section class="container mx-auto px-6 lg:px-10 py-14">
-      <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] mb-2">// FITUR</p>
+      <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-500 mb-2">// FITUR</p>
       <h2 class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white mb-8">Yang bisa dilakukan OmoAuto</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 dark:bg-white/6 border border-gray-100 dark:border-white/6">
-        <div v-for="f in features" :key="f.title" class="bg-white dark:bg-[#030308] p-6">
-          <div class="w-9 h-9 rounded-xl bg-[#FFE6DC] dark:bg-[#FF7A4F]/15 flex items-center justify-center mb-4">
-            <component :is="f.icon" class="w-4 h-4 text-[#EC6436]" />
+        <div v-for="f in features" :key="f.title" class="bg-white dark:bg-ink p-6">
+          <div class="w-9 h-9 rounded-xl bg-[#FFE6DC] dark:bg-brand-400/15 flex items-center justify-center mb-4">
+            <component :is="f.icon" class="w-4 h-4 text-brand-500" />
           </div>
           <h3 class="font-bold text-sm text-gray-900 dark:text-white">{{ f.title }}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed">{{ f.desc }}</p>
@@ -194,11 +194,11 @@
     <section class="border-t border-gray-100 dark:border-white/6">
       <div class="container mx-auto px-6 lg:px-10 py-14 grid lg:grid-cols-[1.4fr_1fr] gap-10">
         <div>
-          <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] mb-2">// INSTALASI</p>
+          <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-500 mb-2">// INSTALASI</p>
           <h2 class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white mb-8">Cara memasang &amp; memakai</h2>
           <ol class="space-y-0 border-l border-gray-200 dark:border-white/10">
             <li v-for="(step, i) in steps" :key="step.title" class="relative pl-8 pb-7 last:pb-0">
-              <span class="absolute -left-3 top-0 w-6 h-6 bg-white dark:bg-[#030308] border border-[#FF7A4F] text-[#EC6436] font-mono text-[10px] font-bold flex items-center justify-center">
+              <span class="absolute -left-3 top-0 w-6 h-6 bg-white dark:bg-ink border border-brand-400 text-brand-500 font-mono text-[10px] font-bold flex items-center justify-center">
                 {{ i + 1 }}
               </span>
               <h3 class="font-bold text-sm text-gray-900 dark:text-white">{{ step.title }}</h3>
@@ -225,7 +225,7 @@
     <!-- Lisensi -->
     <section class="border-t border-gray-100 dark:border-white/6 bg-gray-50/60 dark:bg-white/2">
       <div class="container mx-auto px-6 lg:px-10 py-14">
-        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] mb-2">// LISENSI</p>
+        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-500 mb-2">// LISENSI</p>
         <h2 class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white">Bebas dipakai, dengan timbal balik</h2>
         <p class="text-sm text-gray-500 dark:text-gray-400 mt-3 max-w-2xl leading-relaxed">
           OmoAuto memakai <strong class="text-gray-900 dark:text-white">lisensi ganda</strong>:
@@ -234,8 +234,8 @@
           Penggunaan komersial diperbolehkan selama memenuhi syarat berikut:
         </p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-          <div v-for="r in licenseRules" :key="r.title" class="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#030308] p-5">
-            <component :is="r.icon" class="w-4 h-4 text-[#EC6436] mb-3" />
+          <div v-for="r in licenseRules" :key="r.title" class="border border-gray-200 dark:border-white/10 bg-white dark:bg-ink p-5">
+            <component :is="r.icon" class="w-4 h-4 text-brand-500 mb-3" />
             <h3 class="font-bold text-sm text-gray-900 dark:text-white">{{ r.title }}</h3>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{{ r.desc }}</p>
           </div>
@@ -247,21 +247,21 @@
             :href="`${app.repo}/blob/main/${doc.file}`"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-white/10 font-mono text-[10px] uppercase tracking-[0.12em] text-gray-600 dark:text-gray-300 hover:border-[#FF7A4F] hover:text-[#EC6436] transition-colors"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 dark:border-white/10 font-mono text-[10px] uppercase tracking-[0.12em] text-gray-600 dark:text-gray-300 hover:border-brand-400 hover:text-brand-500 transition-colors"
           >
             <FileText class="w-3 h-3" /> {{ doc.label }}
           </a>
         </div>
 
         <!-- Kredit pihak ketiga -->
-        <div class="mt-10 border border-gray-200 dark:border-white/10 bg-white dark:bg-[#030308]">
+        <div class="mt-10 border border-gray-200 dark:border-white/10 bg-white dark:bg-ink">
           <div class="px-5 py-3 border-b border-gray-100 dark:border-white/6">
             <h3 class="font-black text-xs uppercase tracking-tight text-gray-900 dark:text-white">Kredit &amp; lisensi pihak ketiga</h3>
           </div>
           <ul class="divide-y divide-gray-100 dark:divide-white/6">
             <li v-for="c in credits" :key="c.name" class="px-5 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-              <a :href="c.url" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-gray-900 dark:text-white hover:text-[#EC6436] sm:w-64 shrink-0">{{ c.name }}</a>
-              <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#EC6436] sm:w-40 shrink-0">{{ c.license }}</span>
+              <a :href="c.url" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-gray-900 dark:text-white hover:text-brand-500 sm:w-64 shrink-0">{{ c.name }}</a>
+              <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-brand-500 sm:w-40 shrink-0">{{ c.license }}</span>
               <span class="text-xs text-gray-500 dark:text-gray-400">{{ c.note }}</span>
             </li>
           </ul>
@@ -275,7 +275,7 @@
     <!-- FAQ -->
     <section class="border-t border-gray-100 dark:border-white/6">
       <div class="container mx-auto px-6 lg:px-10 py-14 max-w-3xl">
-        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-[#EC6436] mb-2">// FAQ</p>
+        <p class="font-mono text-[10px] tracking-[0.25em] uppercase text-brand-500 mb-2">// FAQ</p>
         <h2 class="font-black text-xl lg:text-2xl uppercase tracking-tight text-gray-900 dark:text-white mb-6">Pertanyaan umum</h2>
         <div class="border border-gray-100 dark:border-white/6 divide-y divide-gray-100 dark:divide-white/6">
           <details v-for="q in faqs" :key="q.q" class="group">

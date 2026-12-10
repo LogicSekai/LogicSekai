@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="omo-theme min-h-screen bg-white dark:bg-ink">
     <!-- Penyangkalan ringkas — tampil di semua halaman /omo -->
     <OmoDisclaimer compact />
 

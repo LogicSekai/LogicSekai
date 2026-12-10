@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-white dark:bg-[#030308]">
+  <div class="min-h-screen bg-white dark:bg-ink">
     <div class="border-b border-gray-100 dark:border-white/6">
       <div class="container mx-auto px-6 lg:px-10 py-8">
         <p class="font-mono text-xs tracking-[0.2em] uppercase text-indigo-600 mb-2">// AKUN</p>
