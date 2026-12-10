@@ -92,6 +92,11 @@ export default defineNuxtConfig({
     componentDir: './app/components/ui',
   },
 
+  // Kebijakan privasi OmoRide pindah ke artikel (seperti OmoVibe). Tautan lama (aplikasi yang sudah
+  // terpasang, Play Console) tetap berfungsi lewat pengalihan permanen.
+  routeRules: {
+    '/omo/privasi': { redirect: { to: '/artikel/kebijakan-privasi-omoride', statusCode: 301 } },
+  },
   nitro: {
     preset: process.env.NODE_ENV === 'production' ? 'cloudflare-pages' : undefined,
     // Entry Pages kustom: = entry bawaan cloudflare-pages + gerbang WebSocket konvoi OmoRide

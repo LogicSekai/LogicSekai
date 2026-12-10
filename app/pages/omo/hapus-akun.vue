@@ -10,7 +10,7 @@
     <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
       Hapus data OmoRide Anda, atau seluruh akun Logic Sekai. Riwayat perjalanan, foto momen, dan pengaturan
       tersimpan di HP Anda (bukan di server) — hapus dengan menghapus aplikasi OmoRide atau datanya.
-      Lihat juga <NuxtLink to="/omo/privasi" class="underline hover:text-[#EC6436]">Kebijakan privasi OmoRide</NuxtLink>.
+      Lihat juga <NuxtLink to="/artikel/kebijakan-privasi-omoride" class="underline hover:text-[#EC6436]">Kebijakan privasi OmoRide</NuxtLink>.
     </p>
 
     <div v-if="done" class="mt-8 border border-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-200">
