@@ -34,6 +34,64 @@ export function momentKey(userId: string, id: string) {
     return `${userPrefix(userId)}moments/${id}.jpg`
 }
 
+// ---- Buku servis (satu dokumen JSON + foto nota per akun, hanya di R2) ----------------------
+
+export const MAX_SERVICE_BOOK_BYTES = 256 * 1024
+export const MAX_SERVICE_RECORDS = 2000
+
+export function serviceBookKey(userId: string) {
+    return `${userPrefix(userId)}service/book.json`
+}
+export function servicePhotosPrefix(userId: string) {
+    return `${userPrefix(userId)}service/photos/`
+}
+export function servicePhotoKey(userId: string, id: string) {
+    return `${servicePhotosPrefix(userId)}${id}.jpg`
+}
+
+/**
+ * Validasi dokumen buku servis dari aplikasi (format dimiliki aplikasi; server hanya memeriksa
+ * bentuk & batas). Mengembalikan galat (string) atau daftar id foto nota yang dirujuk.
+ */
+export function validateServiceBook(text: string): { photos: string[] } | string {
+    if (new TextEncoder().encode(text).length > MAX_SERVICE_BOOK_BYTES) return 'Buku servis terlalu besar'
+    let o: any
+    try {
+        o = JSON.parse(text)
+    } catch {
+        return 'Buku servis tidak valid'
+    }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return 'Buku servis tidak valid'
+    if (typeof o.editedMs !== 'number' || !Number.isFinite(o.editedMs)) return 'Buku servis tidak valid'
+    const records = Array.isArray(o.records) ? o.records : []
+    if (records.length > MAX_SERVICE_RECORDS) return 'Catatan servis terlalu banyak'
+    const photos = new Set<string>()
+    for (const r of records) {
+        if (!r || typeof r !== 'object' || typeof r.id !== 'number') return 'Catatan servis tidak valid'
+        if (r.photo != null) {
+            if (typeof r.photo !== 'string' || !MOMENT_ID.test(r.photo)) return 'Foto nota tidak valid'
+            photos.add(r.photo)
+        }
+    }
+    return { photos: [...photos] }
+}
+
+/** Total byte berkas di bawah [prefix] (buku servis: hanya puluhan berkas). */
+export async function prefixBytes(bucket: any, prefix: string): Promise<{ bytes: number, keys: string[] }> {
+    let cursor: string | undefined
+    let bytes = 0
+    const keys: string[] = []
+    do {
+        const page = await bucket.list({ prefix, cursor, limit: 1000 })
+        for (const o of page.objects) {
+            bytes += o.size ?? 0
+            keys.push(o.key)
+        }
+        cursor = page.truncated ? page.cursor : undefined
+    } while (cursor)
+    return { bytes, keys }
+}
+
 /** Kunci R2 pribadi (tidak boleh disajikan rute berkas publik). */
 export function isPrivateKey(key: string): boolean {
     // Normalisasi ringan: buang garis miring awal & segmen "./" agar tidak bisa diakali.

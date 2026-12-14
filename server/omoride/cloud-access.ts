@@ -2,7 +2,7 @@
 import type { H3Event } from 'h3'
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import { omorideTripMoments, omorideTrips } from '~/lib/db/schema'
-import { CLOUD_QUOTA_BYTES } from './cloud-sync'
+import { CLOUD_QUOTA_BYTES, prefixBytes, userPrefix } from './cloud-sync'
 
 export async function requireCloudUser(event: H3Event, write: boolean) {
     const user = await requireOmoUser(event)
@@ -31,8 +31,14 @@ export async function cloudUsage(db: any, userId: string): Promise<number> {
     return Number(t?.n ?? 0) + Number(m?.n ?? 0)
 }
 
-export async function assertQuota(db: any, userId: string, adding: number) {
-    if ((await cloudUsage(db, userId)) + adding > CLOUD_QUOTA_BYTES) {
+/** Byte buku servis (dokumen + foto nota) di R2. */
+export async function serviceUsage(bucket: any, userId: string): Promise<number> {
+    if (!bucket) return 0
+    return (await prefixBytes(bucket, `${userPrefix(userId)}service/`)).bytes
+}
+
+export async function assertQuota(db: any, userId: string, adding: number, bucket?: any) {
+    if ((await cloudUsage(db, userId)) + (await serviceUsage(bucket, userId)) + adding > CLOUD_QUOTA_BYTES) {
         throw createError({ statusCode: 413, statusMessage: 'Kuota cadangan cloud (5 GB) penuh' })
     }
 }

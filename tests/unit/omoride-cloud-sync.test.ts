@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
     deleteAllCloudFiles, gunzipText, gzipText, isJpeg, isPrivateKey, momentKey, parseStartMs, pointsKey, sha256Hex, validateTrip,
+    MAX_SERVICE_BOOK_BYTES, prefixBytes, serviceBookKey, servicePhotoKey, validateServiceBook,
 } from '../../server/omoride/cloud-sync'
 
 const start = 1_800_000_000_000
@@ -88,5 +89,34 @@ describe('berkas', () => {
             delete: async (k: string[]) => { deleted.push(...k) },
         }
         expect(await deleteAllCloudFiles(bucket, 'u1')).toBe(2500)
+    })
+})
+
+describe('buku servis', () => {
+    const sha = 'a'.repeat(64)
+
+    it('kunci R2 di bawah folder pribadi akun', () => {
+        expect(isPrivateKey(serviceBookKey('u1'))).toBe(true)
+        expect(servicePhotoKey('u1', sha)).toBe(`private/omoride/u1/service/photos/${sha}.jpg`)
+    })
+
+    it('validasi dokumen & daftar foto nota', () => {
+        const ok = validateServiceBook(JSON.stringify({ editedMs: 1, records: [{ id: 1, photo: sha }, { id: 2, photo: null }, { id: 3, photo: sha }] }))
+        expect(ok).toEqual({ photos: [sha] })
+        expect(validateServiceBook('nope')).toBeTypeOf('string')
+        expect(validateServiceBook(JSON.stringify({ records: [] }))).toBeTypeOf('string')
+        expect(validateServiceBook(JSON.stringify({ editedMs: 1, records: [{ id: 1, photo: '../x' }] }))).toBeTypeOf('string')
+        expect(validateServiceBook(JSON.stringify({ editedMs: 1, records: [{ id: 'x' }] }))).toBeTypeOf('string')
+        expect(validateServiceBook(JSON.stringify({ editedMs: 1, pad: 'x'.repeat(MAX_SERVICE_BOOK_BYTES) }))).toBeTypeOf('string')
+    })
+
+    it('prefixBytes menjumlah semua halaman', async () => {
+        const pages = [
+            { objects: [{ key: 'a', size: 3 }, { key: 'b', size: 4 }], truncated: true, cursor: 'c' },
+            { objects: [{ key: 'c', size: 5 }], truncated: false },
+        ]
+        let i = 0
+        const bucket = { list: async () => pages[i++] }
+        expect(await prefixBytes(bucket, 'p/')).toEqual({ bytes: 12, keys: ['a', 'b', 'c'] })
     })
 })

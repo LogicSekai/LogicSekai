@@ -7,7 +7,7 @@ import { eq } from 'drizzle-orm'
 import { omorideCloudRetention, omorideTripMoments, omorideTrips } from '~/lib/db/schema'
 import { CLOUD_QUOTA_BYTES, momentDto, tripDto } from '../../../omoride/cloud-sync'
 import { purgeAtMs } from '../../../omoride/cloud-retention'
-import { cloudUsage, requireCloudUser } from '../../../omoride/cloud-access'
+import { cloudUsage, requireCloudUser, serviceUsage } from '../../../omoride/cloud-access'
 
 export default defineEventHandler(async (event) => {
     const { user, db } = await requireCloudUser(event, false)
@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
     return {
         retention,
         canUpload: !!sub.limits.cloudSync,
-        usedBytes: await cloudUsage(db, user.id),
+        usedBytes: (await cloudUsage(db, user.id)) + (await serviceUsage(event.context.cloudflare?.env?.BUCKET, user.id).catch(() => 0)),
         quotaBytes: CLOUD_QUOTA_BYTES,
         trips: trips.map(tripDto),
         moments: moments.map(momentDto),
