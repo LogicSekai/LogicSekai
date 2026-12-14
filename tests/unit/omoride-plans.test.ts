@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GRACE_MS, LEGACY_LIMITS, PLAN_LIMITS, PLAN_PRICES, canBuyOnWeb, effectivePlan, extendEntitlement, limitsFor, plansEnforced } from '../../server/omoride/plans'
+import { GRACE_MS, LEGACY_LIMITS, PLAN_LIMITS, PLAN_PRICES, UNLIMITED, canBuyOnWeb, effectivePlan, extendEntitlement, limitsFor, looserCount, plansEnforced } from '../../server/omoride/plans'
 
 const now = 1_800_000_000_000
 
@@ -37,6 +37,25 @@ describe('limitsFor', () => {
         expect(limitsFor('free', true)).toEqual(PLAN_LIMITS.free)
         expect(limitsFor('plus', true).convoyMembers).toBeGreaterThanOrEqual(LEGACY_LIMITS.convoyMembers)
         expect(limitsFor('klub', true).convoyMembers).toBeGreaterThan(limitsFor('plus', true).convoyMembers)
+    })
+
+    it('kunci fitur Plus aplikasi: gratis 1 / terkunci, Plus & Klub tanpa batas, juga sebelum diberlakukan', () => {
+        for (const enforced of [false, true]) {
+            const free = limitsFor('free', enforced)
+            expect([free.notifyApps, free.offlineMaps]).toEqual([1, 1])
+            expect([free.homeVideo, free.yearRecap, free.serviceBook]).toEqual([false, false, false])
+            for (const plan of ['plus', 'klub'] as const) {
+                const p = limitsFor(plan, enforced)
+                expect([p.notifyApps, p.offlineMaps]).toEqual([UNLIMITED, UNLIMITED])
+                expect([p.homeVideo, p.yearRecap, p.serviceBook]).toEqual([true, true, true])
+            }
+        }
+    })
+
+    it('looserCount: tanpa batas mengalahkan angka apa pun', () => {
+        expect(looserCount(UNLIMITED, 1)).toBe(UNLIMITED)
+        expect(looserCount(3, UNLIMITED)).toBe(UNLIMITED)
+        expect(looserCount(3, 5)).toBe(5)
     })
 
     it('sakelar dari env', () => {
