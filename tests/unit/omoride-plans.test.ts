@@ -42,11 +42,11 @@ describe('limitsFor', () => {
     it('kunci fitur Plus aplikasi: gratis 1 / terkunci, Plus & Klub tanpa batas, juga sebelum diberlakukan', () => {
         for (const enforced of [false, true]) {
             const free = limitsFor('free', enforced)
-            expect([free.notifyApps, free.offlineMaps]).toEqual([1, 1])
+            expect([free.notifyApps, free.offlineMaps, free.gpxRoutes]).toEqual([1, 1, 1])
             expect([free.homeVideo, free.yearRecap, free.serviceBook]).toEqual([false, false, false])
             for (const plan of ['plus', 'klub'] as const) {
                 const p = limitsFor(plan, enforced)
-                expect([p.notifyApps, p.offlineMaps]).toEqual([UNLIMITED, UNLIMITED])
+                expect([p.notifyApps, p.offlineMaps, p.gpxRoutes]).toEqual([UNLIMITED, UNLIMITED, UNLIMITED])
                 expect([p.homeVideo, p.yearRecap, p.serviceBook]).toEqual([true, true, true])
             }
         }
