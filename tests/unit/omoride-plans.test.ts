@@ -44,12 +44,12 @@ describe('limitsFor', () => {
             const free = limitsFor('free', enforced)
             expect([free.notifyApps, free.offlineMaps, free.gpxRoutes]).toEqual([1, 1, 1])
             expect(free.tireHistoryDays).toBe(30)
-            expect([free.homeVideo, free.yearRecap, free.serviceBook, free.stickersPro]).toEqual([false, false, false, false])
+            expect([free.homeVideo, free.yearRecap, free.serviceBook, free.stickersPro, free.homeWidgets]).toEqual([false, false, false, false, false])
             for (const plan of ['plus', 'klub'] as const) {
                 const p = limitsFor(plan, enforced)
                 expect([p.notifyApps, p.offlineMaps, p.gpxRoutes]).toEqual([UNLIMITED, UNLIMITED, UNLIMITED])
                 expect(p.tireHistoryDays).toBe(1095)
-                expect([p.homeVideo, p.yearRecap, p.serviceBook, p.stickersPro]).toEqual([true, true, true, true])
+                expect([p.homeVideo, p.yearRecap, p.serviceBook, p.stickersPro, p.homeWidgets]).toEqual([true, true, true, true, true])
             }
         }
     })
