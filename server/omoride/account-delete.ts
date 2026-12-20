@@ -13,7 +13,7 @@ import type { H3Event } from 'h3'
 import { and, eq, isNull, or } from 'drizzle-orm'
 import {
     omorideConvoyInvites, omorideConvoyMembers, omorideConvoys, omorideEntitlements, omorideProfiles,
-    omorideCloudRetention, omorideReportVotes, omorideReports, omorideTripMoments, omorideTrips, userSessions, users,
+    omorideCloudRetention, omorideReportVotes, omorideReports, omorideStations, omorideTripMoments, omorideTrips, userSessions, users,
 } from '~/lib/db/schema'
 import { deleteAllCloudFiles } from './cloud-sync'
 
@@ -37,6 +37,10 @@ export async function deleteOmoRideData(event: H3Event, db: any, userId: string)
         .where(or(eq(omorideConvoyInvites.fromUserId, userId), eq(omorideConvoyInvites.toUserId, userId)))
     await db.delete(omorideReportVotes).where(eq(omorideReportVotes.userId, userId))
     await db.delete(omorideReports).where(eq(omorideReports.userId, userId))
+    // Tempat isi daya: yang disetujui tetap ada untuk pengendara lain tanpa identitas penandanya.
+    await db.delete(omorideStations)
+        .where(and(eq(omorideStations.userId, userId), eq(omorideStations.status, 'pending'))).catch(() => undefined)
+    await db.update(omorideStations).set({ userId: null }).where(eq(omorideStations.userId, userId)).catch(() => undefined)
     await db.delete(omorideProfiles).where(eq(omorideProfiles.userId, userId))
     // Cadangan cloud (jejak GPS & foto momen): berkas R2 lalu barisnya.
     const bucket = event.context.cloudflare?.env?.BUCKET

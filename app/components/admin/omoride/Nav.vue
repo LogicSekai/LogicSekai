@@ -9,6 +9,7 @@ const TABS = [
   { to: '/admin/omoride/langganan', label: 'Langganan' },
   { to: '/admin/omoride/pembelian', label: 'Pembelian' },
   { to: '/admin/omoride/konvoi', label: 'Konvoi & Laporan' },
+  { to: '/admin/omoride/spklu', label: 'SPKLU' },
   { to: '/admin/omoride/cloud', label: 'Cadangan Cloud' },
 ]
 const route = useRoute()

@@ -203,6 +203,14 @@ export const adminMenuItems: readonly MenuItem[] = Object.freeze([
                 roles: Object.freeze(['superadmin'])
             },
             {
+                id: 'omoride-stations',
+                name: 'SPKLU',
+                icon: Plug,
+                url: '/admin/omoride/spklu',
+                permission: Object.freeze(['omoride.view']),
+                roles: Object.freeze(['superadmin'])
+            },
+            {
                 id: 'omoride-cloud',
                 name: 'Cadangan Cloud',
                 icon: Cloud,

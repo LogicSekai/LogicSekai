@@ -62,6 +62,28 @@ export const omorideReports = sqliteTable('omoride_reports', {
     index('idx_omoride_reports_expires').on(t.expiresMs),
 ])
 
+/** POI tempat isi daya (SPKLU) yang ditandai pengguna. Lihat server/omoride/stations.ts. */
+export const omorideStations = sqliteTable('omoride_stations', {
+    id: text('id').primaryKey(),
+    userId: text('user_id').references(() => users.id, { onDelete: 'set null' }),
+    name: text('name').notNull(),
+    lat: real('lat').notNull(),
+    lng: real('lng').notNull(),
+    sockets: text('sockets').notNull().default(''),
+    fee: text('fee').notNull().default(''),
+    hours: text('hours').notNull().default(''),
+    note: text('note').notNull().default(''),
+    motorcycle: integer('motorcycle', { mode: 'boolean' }).notNull().default(true),
+    accuracyM: real('accuracy_m'),
+    status: text('status', { enum: ['pending', 'approved', 'rejected', 'removed'] }).notNull().default('pending'),
+    createdMs: integer('created_ms').notNull(),
+    updatedMs: integer('updated_ms').notNull(),
+}, (t) => [
+    index('idx_omoride_stations_updated').on(t.updatedMs, t.id),
+    index('idx_omoride_stations_geo').on(t.lat, t.lng),
+    index('idx_omoride_stations_user').on(t.userId, t.createdMs),
+])
+
 export const omorideReportVotes = sqliteTable('omoride_report_votes', {
     reportId: text('report_id').notNull().references(() => omorideReports.id, { onDelete: 'cascade' }),
     userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),

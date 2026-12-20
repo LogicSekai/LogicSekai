@@ -67,6 +67,10 @@ jalan untuk REST & UI, tapi tanpa Durable Object (WS → 426, `/live` → 503).
 | `POST reports` | `{type,lat,lng,note?}` | laporan komunitas publik (maks 20/jam/user) |
 | `GET reports?lat&lng&radius` | radius m (100–50000, default 5000) | **publik**, terdekat dulu, maks 200 |
 | `POST reports/:id/vote` | `{vote:'confirm'\|'clear'}` | 1 suara/user; hilang bila clears≥3 & clears>confirms |
+| `GET stations?since&after` | penanda dari `cursor` sebelumnya | **publik**, POI tempat isi daya (SPKLU) yang disetujui: `{stations[], removed[], cursor, more}`. Tanpa `since` = seluruh daftar; HP menyimpannya offline (migrasi 0029) |
+| `GET stations/mine` | — | tempat yang ditandai akun ini + `status` (pending/approved/rejected) |
+| `POST stations` | `{id,name,lat,lng,sockets[],fee,hours,note,motorcycle,accuracyM?}` | `id` dari HP (idempoten); menunggu persetujuan di `/admin/omoride/spklu`. Maks 30/hari; 409 bila sudah ada dalam 30 m |
+| `DELETE stations/:id` | — | hapus milik sendiri (status `removed`, ikut hilang dari HP lain) |
 
 Tautan undangan: `https://logicsekai.com/omo/konvoi/gabung?kode=XXXXXX` (halaman menawarkan deep link
 `omoride://konvoi/gabung?kode=XXXXXX` di Android).
