@@ -52,6 +52,8 @@ export interface OmoLimits {
     stickersPro: boolean
     /** Tata letak Plus kolom kiri halaman utama layar motor (Klasik, Berkendara & Navigasi gratis). */
     homeWidgets: boolean
+    /** Klakson Khusus: soundboard empat arah di joystick setang. */
+    hornBoard: boolean
 }
 
 /** Batas angka "tanpa batas" (JSON tidak punya Infinity); aplikasi membaca angka negatif sebagai tanpa batas. */
@@ -65,11 +67,11 @@ export function looserCount(a: number, b: number): number {
 
 export const PLAN_LIMITS: Record<OmoPlan, OmoLimits> = {
     free: { convoyMembers: 5, convoysLed: 1, momentsPerTrip: 5, slideshowPhotos: 10, videoMaxHeight: 1280, videoPro: false, reportsFull: false, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1, energyStats: false,
-        notifyApps: 1, homeVideo: false, offlineMaps: 1, yearRecap: false, serviceBook: false, gpxRoutes: 1, tireHistoryDays: 30, stickersPro: false, homeWidgets: false },
+        notifyApps: 1, homeVideo: false, offlineMaps: 1, yearRecap: false, serviceBook: false, gpxRoutes: 1, tireHistoryDays: 30, stickersPro: false, homeWidgets: false, hornBoard: false },
     plus: { convoyMembers: 30, convoysLed: 3, momentsPerTrip: 20, slideshowPhotos: 30, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 10, energyStats: true,
-        notifyApps: UNLIMITED, homeVideo: true, offlineMaps: UNLIMITED, yearRecap: true, serviceBook: true, gpxRoutes: UNLIMITED, tireHistoryDays: 1095, stickersPro: true, homeWidgets: true },
+        notifyApps: UNLIMITED, homeVideo: true, offlineMaps: UNLIMITED, yearRecap: true, serviceBook: true, gpxRoutes: UNLIMITED, tireHistoryDays: 1095, stickersPro: true, homeWidgets: true, hornBoard: true },
     klub: { convoyMembers: 50, convoysLed: 10, momentsPerTrip: 20, slideshowPhotos: 60, videoMaxHeight: 1920, videoPro: true, reportsFull: true, extraThemes: true, cloudSync: true, convoyVoice: true, tourStops: 20, energyStats: true,
-        notifyApps: UNLIMITED, homeVideo: true, offlineMaps: UNLIMITED, yearRecap: true, serviceBook: true, gpxRoutes: UNLIMITED, tireHistoryDays: 1095, stickersPro: true, homeWidgets: true },
+        notifyApps: UNLIMITED, homeVideo: true, offlineMaps: UNLIMITED, yearRecap: true, serviceBook: true, gpxRoutes: UNLIMITED, tireHistoryDays: 1095, stickersPro: true, homeWidgets: true, hornBoard: true },
 }
 
 /** Batas sebelum langganan diberlakukan = perilaku lama (tidak ada yang berkurang). */
@@ -77,7 +79,7 @@ export const LEGACY_LIMITS: OmoLimits = {
     convoyMembers: 30, convoysLed: 3, momentsPerTrip: 20, slideshowPhotos: 30, videoMaxHeight: 1280,
     videoPro: false, reportsFull: true, extraThemes: false, cloudSync: false, convoyVoice: false, tourStops: 1, energyStats: false,
     // Sama dengan perilaku aplikasi saat kunci ini belum dikirim server: gratis 1 / terkunci.
-    notifyApps: 1, homeVideo: false, offlineMaps: 1, yearRecap: false, serviceBook: false, gpxRoutes: 1, tireHistoryDays: 30, stickersPro: false, homeWidgets: false,
+    notifyApps: 1, homeVideo: false, offlineMaps: 1, yearRecap: false, serviceBook: false, gpxRoutes: 1, tireHistoryDays: 30, stickersPro: false, homeWidgets: false, hornBoard: false,
 }
 
 export interface EntitlementRow {
@@ -129,6 +131,7 @@ export function limitsFor(plan: OmoPlan, enforced: boolean): OmoLimits {
         tireHistoryDays: Math.max(p.tireHistoryDays, l.tireHistoryDays),
         stickersPro: p.stickersPro || l.stickersPro,
         homeWidgets: p.homeWidgets || l.homeWidgets,
+        hornBoard: p.hornBoard || l.hornBoard,
     }
 }
 
