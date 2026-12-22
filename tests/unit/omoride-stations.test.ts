@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseCursor, parseHours, parseStation, stationPage } from '../../server/omoride/stations'
+import { STATION_SOCKETS, parseCursor, parseHours, parseStation, stationPage } from '../../server/omoride/stations'
 
 const ok = { name: ' SPLU  PLN\nMalang ', lat: -7.96662012, lng: 112.63263212, sockets: ['type2', 'plug', 'x'], fee: 'paid', hours: '24/7', note: 'koin', motorcycle: true }
 
@@ -9,6 +9,9 @@ describe('parseStation', () => {
             name: 'SPLU PLN Malang', lat: -7.96662, lng: 112.632632, sockets: 'plug,type2', fee: 'paid', hours: '24/7', note: 'koin', motorcycle: true,
         })
         expect(parseStation({ ...ok, fee: 'apa', sockets: 'plug', motorcycle: false, note: 5 })).toMatchObject({ fee: '', sockets: '', motorcycle: false, note: '' })
+    })
+    it('menerima semua colokan AC dan DC', () => {
+        expect(parseStation({ ...ok, sockets: [...STATION_SOCKETS].reverse() })).toMatchObject({ sockets: STATION_SOCKETS.join(',') })
     })
     it('menolak nama, lokasi, dan jam yang salah', () => {
         for (const bad of [null, {}, { ...ok, name: 'ab' }, { ...ok, lat: '1' }, { ...ok, lat: NaN }, { ...ok, lng: 181 }, { ...ok, lat: 0, lng: 0 }, { ...ok, hours: 'pagi' }]) {

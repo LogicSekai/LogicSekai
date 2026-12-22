@@ -4,7 +4,12 @@
  * Alur: pengguna menandai di lokasi (`pending`) → admin menyetujui (`approved`, dikirim ke semua HP)
  * atau menolak (`rejected`). Dihapus = `removed`, agar HP yang sudah menyimpannya ikut menghapus.
  */
-export const STATION_SOCKETS = ['plug', 'type2', 'ccs2', 'chademo', 'swap', 'other'] as const
+/** Colokan AC, DC, lalu lainnya. Kunci sama dengan StationSocket di OmoRide; jangan diubah, hanya ditambah. */
+export const STATION_SOCKETS = [
+    'plug', 'cee', 'type1', 'type2', 'gbt_ac', 'nacs_ac',
+    'ccs1', 'ccs2', 'chademo', 'gbt_dc', 'nacs_dc', 'chaoji', 'type6',
+    'swap', 'other',
+] as const
 export const STATION_STATUSES = ['pending', 'approved', 'rejected', 'removed'] as const
 export type StationStatus = (typeof STATION_STATUSES)[number]
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanSearch, entitlementState, flagOn, maskToken, mergeCloudUsage, normalizeSource, parsePaging, summarizeEntitlements } from '../../server/omoride/admin'
+import { cleanSearch, entitlementState, flagOn, maskToken, mergeCloudUsage, normalizeSource, pageOf, parsePaging, summarizeEntitlements } from '../../server/omoride/admin'
 import { GRACE_MS } from '../../server/omoride/plans'
 
 const now = 1_800_000_000_000
@@ -90,5 +90,14 @@ describe('mergeCloudUsage', () => {
         expect(out[0]).toEqual({ userId: 'a', trips: 2, moments: 3, bytes: 9100, lastMs: 30 })
         expect(out[1]).toEqual({ userId: 'b', trips: 1, moments: 0, bytes: 5000, lastMs: 20 })
         expect(out[2]).toEqual({ userId: 'c', trips: 0, moments: 1, bytes: 10, lastMs: null })
+    })
+})
+
+describe('pageOf', () => {
+    it('menghitung halaman dan membatasi ke yang ada', () => {
+        expect(pageOf('2', 120, 50)).toEqual({ page: 2, pages: 3, offset: 50 })
+        expect(pageOf('99', 120, 50)).toEqual({ page: 3, pages: 3, offset: 100 })
+        expect(pageOf('2', 50, 50)).toEqual({ page: 1, pages: 1, offset: 0 })
+        for (const raw of [undefined, 'abc', '0', '-3']) expect(pageOf(raw, 0, 50)).toEqual({ page: 1, pages: 1, offset: 0 })
     })
 })

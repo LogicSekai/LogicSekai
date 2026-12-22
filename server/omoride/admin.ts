@@ -43,6 +43,14 @@ export function summarizeEntitlements(rows: readonly EntitlementSummaryRow[], no
     return out
 }
 
+/** Halaman yang benar-benar ada: 1..jumlah halaman (yang diminta terlalu jauh jatuh ke halaman terakhir). */
+export function pageOf(raw: unknown, total: number, size: number): { page: number; pages: number; offset: number } {
+    const pages = Math.max(1, Math.ceil(total / size))
+    const n = Math.floor(Number(raw))
+    const page = Math.min(pages, Math.max(1, Number.isFinite(n) ? n : 1))
+    return { page, pages, offset: (page - 1) * size }
+}
+
 /** Potong purchaseToken Google Play agar tidak tampil utuh di panel (rahasia pembelian). */
 export function maskToken(token: string | null | undefined, keep = 6): string {
     if (!token) return ''

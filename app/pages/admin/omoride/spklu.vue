@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, MapPin, Pencil, Plus, Trash2, X } from 'lucide-vue-next'
+import { Check, ChevronLeft, ChevronRight, MapPin, Pencil, Plus, Trash2, X } from 'lucide-vue-next'
 
 definePageMeta({ layout: 'superadmin', middleware: 'superadmin' })
 useHead({ title: 'OmoRide — SPKLU — Logic Sekai' })
@@ -13,7 +13,12 @@ interface Station {
 const STATUSES: { key: Status; label: string }[] = [
   { key: 'pending', label: 'Menunggu' }, { key: 'approved', label: 'Disetujui' }, { key: 'rejected', label: 'Ditolak' }, { key: 'removed', label: 'Dihapus' },
 ]
-const SOCKETS: Record<string, string> = { plug: 'Stopkontak', type2: 'Type 2', ccs2: 'CCS2', chademo: 'CHAdeMO', swap: 'Tukar baterai', other: 'Lainnya' }
+const SOCKET_GROUPS: { label: string; items: Record<string, string> }[] = [
+  { label: 'AC', items: { plug: 'Stopkontak', cee: 'CEE (industri)', type1: 'Type 1 (J1772)', type2: 'Type 2', gbt_ac: 'GB/T AC', nacs_ac: 'NACS / Tesla AC' } },
+  { label: 'DC', items: { ccs1: 'CCS1', ccs2: 'CCS2', chademo: 'CHAdeMO', gbt_dc: 'GB/T DC', nacs_dc: 'NACS / Tesla DC', chaoji: 'ChaoJi', type6: 'Type 6 (motor)' } },
+  { label: 'Lainnya', items: { swap: 'Tukar baterai', other: 'Lainnya' } },
+]
+const SOCKETS: Record<string, string> = Object.assign({}, ...SOCKET_GROUPS.map((g) => g.items))
 const FEES: Record<string, string> = { '': 'Tidak diketahui', free: 'Gratis', paid: 'Berbayar' }
 
 const status = ref<Status>('pending')
@@ -23,9 +28,15 @@ let timer: ReturnType<typeof setTimeout> | undefined
 watch(search, (v) => { clearTimeout(timer); timer = setTimeout(() => { q.value = v }, 300) })
 onBeforeUnmount(() => clearTimeout(timer))
 
-const { data, pending, refresh, error } = await useFetch<{ stations: Station[]; counts: Record<string, number> }>('/api/admin/omoride/stations', {
-  query: computed(() => ({ status: status.value, q: q.value || undefined })),
+const page = ref(1)
+// Sinkron: halaman kembali ke 1 sebelum permintaan dengan saringan baru dikirim.
+watch([status, q], () => { page.value = 1 }, { flush: 'sync' })
+
+const { data, pending, refresh, error } = await useFetch<{ stations: Station[]; counts: Record<string, number>; page: number; pages: number; total: number; pageSize: number }>('/api/admin/omoride/stations', {
+  query: computed(() => ({ status: status.value, q: q.value || undefined, page: page.value })),
 })
+// Server memundurkan halaman bila isinya sudah habis, mis. setelah tempat terakhir disetujui.
+watch(data, (d) => { if (d && d.page !== page.value && !pending.value) page.value = d.page })
 
 const flash = ref('')
 const busy = ref('')
@@ -106,9 +117,9 @@ const icon = 'p-1.5 border border-gray-200 dark:border-white/10 text-gray-400 di
         <select v-model="form.fee" :class="field"><option v-for="(label, k) in FEES" :key="k" :value="k">{{ label }}</option></select>
       </label>
       <label class="text-xs text-gray-500 dark:text-gray-400 space-y-1">Jam buka<input v-model="form.hours" placeholder="24/7 atau 08:00-22:00" maxlength="20" :class="field"></label>
-      <fieldset class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-700 dark:text-gray-300">
-        <legend class="text-xs text-gray-500 dark:text-gray-400 mb-1">Colokan</legend>
-        <label v-for="(label, k) in SOCKETS" :key="k" class="flex items-center gap-1.5"><input v-model="form.sockets" type="checkbox" :value="k"> {{ label }}</label>
+      <fieldset v-for="g in SOCKET_GROUPS" :key="g.label" class="sm:col-span-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-700 dark:text-gray-300">
+        <legend class="text-xs text-gray-500 dark:text-gray-400 mb-1">Colokan {{ g.label }}</legend>
+        <label v-for="(label, k) in g.items" :key="k" class="flex items-center gap-1.5"><input v-model="form.sockets" type="checkbox" :value="k"> {{ label }}</label>
       </fieldset>
       <label class="sm:col-span-2 text-xs text-gray-500 dark:text-gray-400 space-y-1">Catatan<input v-model="form.note" maxlength="200" :class="field"></label>
       <label class="flex items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300"><input v-model="form.motorcycle" type="checkbox"> Bisa untuk motor</label>
@@ -162,6 +173,15 @@ const icon = 'p-1.5 border border-gray-200 dark:border-white/10 text-gray-400 di
         </tbody>
       </table>
     </div>
-    <p class="text-[11px] text-gray-400">Maks. 300 tempat terbaru per status.</p>
+    <nav v-if="data && data.total > 0" aria-label="Halaman" class="flex flex-wrap items-center justify-between gap-3">
+      <p class="font-mono text-[11px] text-gray-500" aria-live="polite">
+        {{ (data.page - 1) * data.pageSize + 1 }}–{{ (data.page - 1) * data.pageSize + data.stations.length }} dari {{ data.total }} tempat
+      </p>
+      <div v-if="data.pages > 1" class="flex items-center gap-2">
+        <button :disabled="pending || data.page <= 1" aria-label="Halaman sebelumnya" :class="icon" class="hover:border-indigo-400 hover:text-indigo-500 disabled:opacity-40" @click="page = data.page - 1"><ChevronLeft class="w-3.5 h-3.5" /></button>
+        <span class="font-mono text-[11px] text-gray-500">{{ data.page }} / {{ data.pages }}</span>
+        <button :disabled="pending || data.page >= data.pages" aria-label="Halaman berikutnya" :class="icon" class="hover:border-indigo-400 hover:text-indigo-500 disabled:opacity-40" @click="page = data.page + 1"><ChevronRight class="w-3.5 h-3.5" /></button>
+      </div>
+    </nav>
   </div>
 </template>
